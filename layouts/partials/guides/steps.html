@@ -1,0 +1,58 @@
+{{ $module := .File.ContentBaseName }}
+{{ $steps := sort (.Resources.ByType "page") "Weight" }}
+{{ $prefix := "dm-step-" }}
+<link rel="stylesheet" href="{{ "css/discovery-module.css" | relURL }}?v={{ readFile "static/css/discovery-module.css" | sha256 }}">
+<article class="discovery-module" data-module="{{ $module }}">
+  <header class="dm-intro">
+    <div>
+      <h1>{{ .Title }}<span class="green">.</span></h1>
+      <p class="dm-lead">{{ .Params.lead | default .Description }}</p>
+    </div>
+    <section class="dm-questions">
+      <h2>What can I determine at this stage?</h2>
+      <ul>{{ range .Params.questions }}<li>{{ . }}</li>{{ end }}</ul>
+    </section>
+  </header>
+  <div class="dm-layout">
+    <nav class="dm-step-nav" aria-labelledby="dm-steps-title" hidden>
+      <h2 id="dm-steps-title">Steps</h2>
+      <ol>
+        {{ range $i, $step := $steps }}
+          {{ $id := printf "%s%s" $prefix .File.ContentBaseName }}
+          <li>
+            <button type="button" aria-controls="{{ $id }}">
+              <span aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>{{ .Title }}
+            </button>
+          </li>
+        {{ end }}
+      </ol>
+    </nav>
+    <div class="dm-panels">
+      {{ partial "guides/discovery-module.html" . }}
+      {{ range $i, $step := $steps }}
+        {{ $id := printf "%s%s" $prefix .File.ContentBaseName }}
+        {{ $heading := printf "dm-title-%s" .File.ContentBaseName }}
+        <section class="dm-step" id="{{ $id }}" aria-labelledby="{{ $heading }}">
+          <div class="dm-step-heading">
+            <span aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+            <h2 id="{{ $heading }}" tabindex="-1">{{ .Title }}</h2>
+          </div>
+          <div class="post">{{ .Content }}</div>
+          {{ if lt (add $i 1) (len $steps) }}
+            {{ $next := index $steps (add $i 1) }}
+            {{ $nextID := printf "%s%s" $prefix $next.File.ContentBaseName }}
+            <p class="dm-next">
+                <a class="dm-next-step" href="#{{ $nextID }}" data-next-step="{{ $nextID }}">Next: {{ $next.Title }} →</a>
+            </p>
+          {{ else if eq $module "known-target-ip" }}
+            <p class="dm-next"><a class="dm-next-step" href="{{ "methodology/port-and-service-enumeration/" | relURL }}">Port and Service Enumeration →</a></p>
+          {{ else if eq $module "port-and-service-enumeration" }}
+            <p class="dm-next"><a class="dm-next-step" href="{{ "methodology/" | relURL }}">Back to Methodology →</a></p>
+          {{ end }}
+        </section>
+      {{ end }}
+    </div>
+  </div>
+</article>
+{{ $js := "js/discovery-module.js" }}
+<script defer src="{{ $js | relURL }}?v={{ readFile (printf "static/%s" $js) | sha256 }}"></script>

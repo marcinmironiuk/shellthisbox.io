@@ -1,0 +1,7 @@
+<details class="collapsible-table">
+  <summary>
+    <span class="collapsible-table-show">{{ .Get "show" | default "Show table" }}</span>
+    <span class="collapsible-table-hide">{{ .Get "hide" | default "Hide table" }}</span>
+  </summary>
+  {{ .Page.RenderString (dict "display" "block") (strings.TrimSpace .Inner) }}
+</details>

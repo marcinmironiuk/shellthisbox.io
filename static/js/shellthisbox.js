@@ -1,4 +1,28 @@
-document.querySelectorAll('.post .highlight').forEach(box => { const pre = box.querySelector('pre'); if (!pre) return; const button = document.createElement('button'); button.className='copy'; button.type='button'; button.textContent='COPY'; button.setAttribute('aria-label','Copy code'); button.addEventListener('click', async () => { try { await navigator.clipboard.writeText(pre.innerText); button.textContent='COPIED'; setTimeout(() => button.textContent='COPY', 1800); } catch { button.textContent='UNAVAILABLE'; } }); box.appendChild(button); });
+document.querySelectorAll('[data-note-copy]').forEach(button => {
+ button.addEventListener('click', async () => {
+  const code=button.closest('.note-command').querySelector('code');
+  try { await navigator.clipboard.writeText(code.textContent.replace(/\n$/, '')); button.textContent='Copied ✓'; setTimeout(()=>button.textContent='Copy',1800); }
+  catch { button.textContent='Select code'; }
+ });
+});
+document.querySelectorAll('.post .highlight').forEach(box => {
+ const pre = box.querySelector('pre');
+ if (!pre || box.closest('[data-copy="false"]')) return;
+ const button = document.createElement('button');
+ button.className = 'copy';
+ button.type = 'button';
+ button.textContent = 'Copy';
+ button.addEventListener('click', async () => {
+  try {
+   await navigator.clipboard.writeText(pre.innerText);
+   button.textContent = 'Copied';
+  } catch {
+   button.textContent = 'Unavailable';
+  }
+  setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+ });
+ box.appendChild(button);
+});
 const searchForm = document.querySelector('#site-search');
 if (searchForm) {
  const query = document.querySelector('#search-query'); const results = document.querySelector('#search-results'); const status = document.querySelector('#search-status'); let index; let requestNumber = 0;

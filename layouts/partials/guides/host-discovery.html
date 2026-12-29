@@ -1,0 +1,22 @@
+{{ $steps := sort (.Resources.ByType "page") "Weight" }}
+<link rel="stylesheet" href="{{ "css/discovery.css" | relURL }}?v={{ readFile "static/css/discovery.css" | sha256 }}">
+<article id="discovery">
+  <p class="lib-kicker">Nmap · Beginner · {{ len $steps }} modules</p>
+  <h1>{{ .Title }}<span class="green">.</span></h1>
+  <p><a href="{{ "technique-map/" | relURL }}#nmap-host-discovery">Technique Map</a> · {{ .Description }}</p>
+  <div class="hd-bar"><progress aria-label="Modules completed" max="{{ len $steps }}" value="0"></progress><output aria-live="polite">0 / {{ len $steps }}</output></div>
+  <noscript>Enable JavaScript for the calculator, quiz and saved progress.</noscript>
+  {{ range $i, $step := $steps }}
+  <details class="hd-step" {{ if not $i }}open{{ end }}>
+    <summary><span>{{ printf "%02d" (add $i 1) }}</span>{{ .Title }}</summary>
+    <div class="hd-body">
+    {{ .Content }}
+    <div role="status" class="hd-feedback"></div>
+    <label class="hd-done"><input type="checkbox" autocomplete="off"> Mark as complete</label>
+    </div>
+  </details>
+  {{ end }}
+  <p id="hd-storage" role="status"></p>
+  <button id="hd-reset">Reset progress</button>
+</article>
+<script defer src="{{ "js/discovery.js" | relURL }}?v={{ readFile "static/js/discovery.js" | sha256 }}"></script>

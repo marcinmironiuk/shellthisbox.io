@@ -1,0 +1,39 @@
+<details class="checklist" id="{{ .key }}" open>
+  <summary>
+    <h2>{{ .module.title }}</h2>
+    <span class="cl-progress" hidden>
+      <span role="status"></span>
+      <progress aria-label="{{ .module.title }} progress" value="0" max="1"></progress>
+    </span>
+  </summary>
+  <div class="cl-body">
+    <div>
+      <p class="cl-intro">{{ .module.description }}</p>
+      {{ range $i, $group := .module.groups }}
+      <fieldset>
+        <legend><span>{{ printf "%02d" (add $i 1) }}</span> {{ $group.title }}</legend>
+        {{ range $group.items }}
+        <label>
+          <input type="checkbox" value="{{ .id }}" autocomplete="off">
+          <span>{{ .title }}<small>{{ .hint }}</small></span>
+        </label>
+        {{ end }}
+      </fieldset>
+      {{ end }}
+    </div>
+    <aside>
+      {{ with .module.example }}
+      <div class="cl-example">
+        <p class="lib-kicker">Lab example / {{ .title }}</p>
+        <dl>{{ range .facts }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}</dl>
+        <p>{{ .summary }}</p>
+        <a href="{{ .url | relURL }}">Read the {{ .title }} writeup ↗</a>
+      </div>
+      {{ end }}
+      <div class="cl-tools" hidden>
+        <span aria-live="polite"></span>
+        <button type="button">Reset progress</button>
+      </div>
+    </aside>
+  </div>
+</details>

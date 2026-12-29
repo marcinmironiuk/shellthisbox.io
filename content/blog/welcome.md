@@ -7,7 +7,7 @@ image: 'images/posts/Starting_My_Cybersecurity_Journey_compressed.jpg'
 tags: [blog]
 tags_color: '#3eb99a'
 ---
-# Hello World. I'm Starting Over.
+## Hello World. I'm Starting Over.
 
 Hey, I'm Marcin.
 

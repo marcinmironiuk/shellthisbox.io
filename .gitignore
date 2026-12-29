@@ -1,12 +1,6 @@
-# Hugo build output
-/public/
-/resources/_gen/
-
-# Local backups
-*.bak
-
-# Operating system files
-.DS_Store
-Thumbs.db
-# Local preview audit output
-/.local-menu-check/
+public/
+.hugo-cache/
+resources/_gen/
+.hugo_build.lock
+/PROJECT-CONTEXT.md
+/AGENTS.md

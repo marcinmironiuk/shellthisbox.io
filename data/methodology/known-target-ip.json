@@ -1,0 +1,54 @@
+{
+  "module": "known-target-ip",
+  "title": "Known Target IP",
+  "summary": "Start with the IPv4 address from your lab assignment. Keep that address as the scope for this session and carry your first observation into Port and Service Enumeration.",
+  "questions": [
+    "Which single address is in scope?",
+    "What did I observe about this host?",
+    "What still needs to be identified during enumeration?"
+  ],
+  "statuses": ["Reply observed", "No reply observed", "Inconclusive"],
+  "steps": [
+    {
+      "key": "check",
+      "title": "Ping test",
+      "action": "Copy the command below into your Linux lab terminal and run it. The page prepares the command but does not execute it. Note the responding address and the number of replies.",
+      "commands": ["ping -c 3 -W 2 {target}"],
+      "parts": [
+        {"part": "ping", "meaning": "Sends ICMP Echo Requests and reports any replies."},
+        {"part": "-c 3", "meaning": "Sends three requests, then prints a summary showing how many replies arrived."},
+        {"part": "-W 2", "meaning": "In Linux iputils, this sets a two-second reply timeout when no replies have arrived. If replies have arrived, ping uses a wait based on twice the round-trip time (RTT)."},
+        {"part": "{target}", "meaning": "The destination IPv4 address from the Target IP field above."}
+      ],
+      "verify": "An echo reply from the assigned address confirms it responded at that moment. If all requests time out, record 'No ICMP reply'. Host reachability remains unconfirmed."
+    },
+    {
+      "key": "result",
+      "title": "How to read ping results",
+      "action": "Read one reply to see which request it answers. Then check the summary to see how many requests received a reply during the whole test.",
+      "example": {
+        "reply": "64 bytes from {target}: icmp_seq=1 ttl=64 time=1.42 ms",
+        "summary": "3 packets transmitted, 3 received, 0% packet loss"
+      },
+      "noReplyExample": {
+        "summary": "3 packets transmitted, 0 received, 100% packet loss",
+        "meaning": "None of the three requests received an echo reply. The host may be offline, a network connection may be unavailable, or a firewall may be filtering ICMP traffic. Some lab environments block ICMP echo requests or replies by default. Host reachability remains unconfirmed."
+      },
+      "parts": [
+        {"part": "icmp_seq=1", "meaning": "This reply matches the first echo request sent by ping."},
+        {"part": "ttl=64", "meaning": "The reply arrived with a time-to-live value of 64. Each router along the return path reduces this value."},
+        {"part": "time=1.42 ms", "meaning": "The request and its reply took 1.42 milliseconds for the round trip."},
+        {"part": "0% packet loss", "meaning": "All three requests received replies during this test."}
+      ],
+      "commands": [],
+      "ttlDefaults": [
+        {"system":"Linux 6.12","ttl":64,"scope":"Outgoing IPv4 packets (ip_default_ttl).","url":"https://docs.kernel.org/6.12/networking/ip-sysctl.html#ip-variables"},
+        {"system":"FreeBSD","ttl":64,"scope":"IPv4 default defined by IPDEFTTL.","url":"https://cgit.freebsd.org/src/tree/sys/netinet/ip.h"},
+        {"system":"Apple Darwin (XNU)","ttl":64,"scope":"IPv4 default defined by IPDEFTTL.","url":"https://github.com/apple/darwin-xnu/blob/main/bsd/netinet/ip.h"},
+        {"system":"Windows Server 2025","ttl":128,"scope":"Default hop limit for outgoing IPv4 traffic (DefaultHopLimit).","url":"https://learn.microsoft.com/en-us/powershell/module/nettcpip/set-netipv4protocol?view=windowsserver2025-ps"},
+        {"system":"Oracle Solaris 11.4","ttl":255,"scope":"Outgoing ICMPv4 replies and errors. TCP, UDP and ICMP requests have separate settings.","url":"https://docs.oracle.com/en/operating-systems/solaris/oracle-solaris/11.4/tuning/ttl-parameter-ipv4.html"}
+      ],
+      "verify": "Compare the reply address with your target and record the counts from your own run. With 100% packet loss, no echo replies arrived. The cause remains unknown."
+    }
+  ]
+}

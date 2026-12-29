@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="{{ site.Language.LanguageCode }}">
+<html lang="{{ site.Language.Locale }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,10 +20,10 @@
     {{- end -}}
   {{- end -}}
 
-  {{- $seoTitle := printf "%s | ShellThisBox" .Title -}}
+  {{- $seoTitle := printf "%s | ShellThisBox" (.Params.seo_title | default .Title) -}}
   {{- if .IsHome -}}{{- $seoTitle = "ShellThisBox — Pentesting Writeups & Practical Notes" -}}{{- end -}}
   <title>{{ $seoTitle }}</title>
-  {{ if or (eq .Layout "search") (eq .Kind "404") }}<meta name="robots" content="noindex, follow">{{ end }}
+  {{ if or site.Params.local_preview (eq .Layout "search") (eq .Kind "404") }}<meta name="robots" content="noindex, follow">{{ end }}
   <meta name="description" content="{{ $description }}">
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="{{ "favicon.ico" | relURL }}?v=stb-terminal-large-3">
@@ -57,20 +57,23 @@
   <meta name="twitter:image" content="{{ . }}">
   {{- end }}
   {{ partial "structured-data.html" (dict "page" . "description" $description "image" $socialImage) }}
+<link rel="stylesheet" href="{{ "css/stb-theme.css" | relURL }}?v={{ readFile "static/css/stb-theme.css" | sha256 }}">
+<link rel="stylesheet" href="{{ "css/library.css" | relURL }}?v={{ readFile "static/css/library.css" | sha256 }}">
+  <style>header .navlinks a[aria-current]{color:#b9ee88!important;box-shadow:0 2px #b9ee88;text-decoration:none!important}header .navlinks a{white-space:nowrap}header .navlinks{flex-wrap:wrap}</style>
 </head>
 <body id="page-top"{{ if eq .Layout "search" }} class="search-page"{{ end }}>
-  {{ template "_internal/google_analytics.html" . }}
+  {{ if not site.Params.local_preview }}{{ template "_internal/google_analytics.html" . }}{{ end }}
 
   <header>
     <div class="wrap nav">
       <a class="brand" href="{{ site.Home.RelPermalink }}"><b aria-hidden="true">[&gt;_]</b> shellthisbox<span class="green">.io</span></a>
 
       <nav class="navlinks" aria-label="Main navigation">
-        <a href="{{ "blog/" | relURL }}">blog</a>
-        <a href="{{ "writeups/" | relURL }}">writeups</a>
-        <a href="{{ "notes/" | relURL }}">notes</a>
-        <a href="{{ "search/" | relURL }}">search</a>
-        <a class="about" href="{{ "about/" | relURL }}">about ↗</a>
+        {{ $current := .RelPermalink }}
+        {{ range slice "technique-map" "methodology" "writeups" "blog" "search" "about" }}
+          {{ $href := printf "%s/" . | relURL }}
+          <a href="{{ $href }}"{{ if eq . "about" }} class="about"{{ end }}{{ if eq $current $href }} aria-current="page"{{ else if hasPrefix $current $href }} aria-current="location"{{ end }}>{{ replace . "-" " " }}{{ if eq . "about" }} ↗{{ end }}</a>
+        {{ end }}
       </nav>
     </div>
   </header>
@@ -87,9 +90,10 @@
       </div>
       <nav class="footer-explore" aria-label="Explore the site">
         <span class="footer-inline-label">Explore //</span>
-        <a href="{{ "blog/" | relURL }}">blog<span class="green">/</span></a>
+        <a href="{{ "technique-map/" | relURL }}">technique map<span class="green">/</span></a>
+        <a href="{{ "methodology/" | relURL }}">methodology<span class="green">/</span></a>
         <a href="{{ "writeups/" | relURL }}">writeups<span class="green">/</span></a>
-        <a href="{{ "notes/" | relURL }}">notes<span class="green">/</span></a>
+        <a href="{{ "blog/" | relURL }}">blog<span class="green">/</span></a>
         <a href="{{ "about/" | relURL }}">about<span class="green">/</span></a>
       </nav>
       <nav class="footer-follow" aria-label="Follow ShellThisBox">

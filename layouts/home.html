@@ -1,32 +1,55 @@
 {{ define "main" }}
 <div class="wrap terminal-home">
-  <section class="home-welcome" aria-labelledby="home-title">
-    <p class="home-eyebrow">// EVERY SHELL HAS ITS STORY //</p>
-    <p class="home-prompt">visitor@shellthisbox:~$ cat welcome.txt</p>
-    <h1 id="home-title">One machine at a time<span class="green">.</span></h1>
-    <p class="home-description">Hey, I'm Marcin. I spend some of my free time learning pentesting, following rabbit holes, and writing down what finally makes sense.</p>
-    <p class="home-description">This is where I keep the useful bits — including the wrong turns.</p>
-  </section>
-  <section class="home-directory" aria-label="Explore ShellThisBox">
-    <p class="home-prompt">visitor@shellthisbox:~$ ls</p>
-    <div class="home-dir-row"><span aria-hidden="true">├─</span><a href="{{ "blog/" | relURL }}">blog/</a><span>Stories, progress, and the occasional change of plan.</span></div>
-    <div class="home-dir-row"><span aria-hidden="true">├─</span><a href="{{ "writeups/" | relURL }}">writeups/</a><span>Machines, enumeration, and the reasoning behind each step.</span></div>
-    <div class="home-dir-row"><span aria-hidden="true">└─</span><a href="{{ "notes/" | relURL }}">notes/</a><span>Guides, techniques, and commands worth keeping.</span></div>
-  </section>
-  <section class="home-latest" aria-labelledby="home-latest-title">
-    <div class="home-latest-heading"><p class="home-prompt">visitor@shellthisbox:~$ ls -lt</p><h2 id="home-latest-title">// LATEST ENTRIES</h2></div>
-    {{ $entries := where site.RegularPages "Section" "in" (slice "blog" "writeups" "notes") }}
-    {{ range first 3 $entries.ByDate.Reverse }}
-      <article class="home-entry">
-        <div class="home-entry-meta"><span class="home-section home-section-{{ .Section }}">{{ .Section }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time><span>{{ .ReadingTime }} MIN READ</span></div>
-        <h3>Title: {{ .Title }}</h3>
-        {{ with .Description }}<p>{{ . }}</p>{{ end }}
-        {{ $path := printf "~%s.md" (strings.TrimSuffix "/" .RelPermalink) }}
-        {{ if eq .Section "writeups" }}{{ $machine := .Params.machine_name | default .File.ContentBaseName }}{{ $path = printf "~/writeups/htb/%s.md" ($machine | urlize) }}{{ end }}
-        <div class="home-open"><span>visitor@shellthisbox:~$</span><a href="{{ .RelPermalink }}">cat {{ $path }}</a></div>
-      </article>
-    {{ end }}
-  </section>
-  <p class="home-say-hello">Learning too? <a href="{{ site.Params.x_url }}" rel="me noopener">Say hello on X</a> or <a href="{{ "about/" | relURL }}">read a little about me</a>.</p>
+  <h1 class="home-sr">ShellThisBox — Technique Map and Methodology</h1>
+  <div class="home-paths">
+    <a class="home-path" href="{{ "technique-map/" | relURL }}">
+      <div class="home-art">
+        <svg viewBox="0 0 640 395" aria-hidden="true" focusable="false">
+          <g fill="none" stroke-dasharray="4 5" stroke-width="1.5">
+            <rect x="216" y="13" width="208" height="66" rx="12" stroke="#347961"/>
+            <rect x="14" y="92" width="612" height="207" rx="14" stroke="#386184"/>
+          </g>
+          <g fill="none" stroke-width="2.5">
+            <path d="M320 66V106M320 146V190C320 212 395 198 395 230V272C395 310 320 283 320 323" stroke="#ff8589"/>
+            <path d="M320 146C320 174 95 150 95 190V230M320 190C320 212 245 198 245 230" stroke="#bf9af3" stroke-dasharray="5 5"/>
+            <path d="M320 146C320 174 545 150 545 190V230" stroke="#98adb9" stroke-dasharray="5 5"/>
+          </g>
+          <g stroke-width="2.5" fill="var(--art)">
+            <circle cx="95" cy="190" r="6" stroke="#bf9af3"/>
+            <circle cx="320" cy="190" r="7" stroke="#ff8589"/>
+            <circle cx="545" cy="190" r="6" stroke="#98adb9"/>
+          </g>
+          {{ range slice
+            (slice 228 26 184 "Discovery" "#69e4ba")
+            (slice 228 106 184 "Enumeration" "#72b5f6")
+            (slice 32 230 126 "SSH" "#bf9af3")
+            (slice 182 230 126 "FTP" "#bf9af3")
+            (slice 332 230 126 "SMB" "#ff8589")
+            (slice 482 230 126 "distccd" "#98adb9")
+            (slice 216 323 208 "root" "#ff8589")
+          }}
+          <g transform="translate({{ index . 0 }} {{ index . 1 }})">
+            <rect width="{{ index . 2 }}" height="40" rx="6" fill="#192528" stroke="{{ index . 4 }}" stroke-opacity=".65"/>
+            <path d="M1 0V40" stroke="{{ index . 4 }}" stroke-width="4"/>
+            <text x="{{ div (index . 2) 2 }}" y="27" text-anchor="middle" fill="var(--stb-ink)" font-size="21">{{ index . 3 }}</text>
+          </g>
+          {{ end }}
+        </svg>
+      </div>
+      <h2>Technique Map<span aria-hidden="true">↗</span></h2>
+      <p>Trace connections between techniques or follow a single machine’s path.</p>
+    </a>
+    <a class="home-path home-guide" href="{{ "methodology/" | relURL }}">
+      <div class="home-art">
+        <div class="home-detail">
+          <strong>Key detail</strong>
+          The indented script line reports that an anonymous login succeeded. FTP reply code <code>230</code> means the server accepted the login.
+        </div>
+      </div>
+      <h2>Methodology<span aria-hidden="true">↗</span></h2>
+      <p>Pick an assessment phase and work through the guides step by step.</p>
+    </a>
+  </div>
+{{ partial "home-library.html" . }}
 </div>
 {{ end }}

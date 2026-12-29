@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="{{ "css/discovery-module.css" | relURL }}?v={{ readFile "static/css/discovery-module.css" | sha256 }}">
+<article class="discovery-module">
+  <header class="dm-intro">
+    <div><h1>{{ .Title }}<span class="green">.</span></h1><p class="dm-lead">{{ .Description }}</p></div>
+    <section class="dm-questions"><h2>What can I determine at this stage?</h2><ul>{{ range .Params.questions }}<li>{{ . }}</li>{{ end }}</ul></section>
+  </header>
+  <div class="dm-layout dm-topic-layout">
+    <nav class="dm-step-nav" aria-labelledby="dm-steps-title"><h2 id="dm-steps-title">Steps</h2><ol>{{ range $index, $step := .Params.steps }}<li><a href="#dm-step-{{ $index }}"><span aria-hidden="true">{{ printf "%02d" (add $index 1) }}</span>{{ $step.title }}</a></li>{{ end }}</ol></nav>
+    <div class="dm-panels">{{ range $index, $step := .Params.steps }}
+      <section class="dm-step" id="dm-step-{{ $index }}" aria-labelledby="dm-title-{{ $index }}">
+        <div class="dm-step-heading"><span aria-hidden="true">{{ printf "%02d" (add $index 1) }}</span><h2 id="dm-title-{{ $index }}">{{ $step.title }}</h2></div>
+        <p>{{ $step.action }}</p><p class="dm-help"><strong>Verify</strong> · {{ $step.verify }}</p>
+      </section>
+    {{ end }}</div>
+  </div>
+</article>

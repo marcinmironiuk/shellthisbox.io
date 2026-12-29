@@ -1,267 +1,48 @@
 {{ define "main" }}
-<section class="wrap listing writeups-list">
-<h1 class="wu-visually-hidden">{{ .Title }}</h1>
-
-<div class="wu-section-intro">
-  <p>// THE BREAKDOWN{{ with .Description }} // {{ . }}{{ end }}</p>
-</div>
-
-  <form class="writeups-controls" id="writeups-controls" hidden>
-<div class="wu-bar">
-  <span class="wu-dots" aria-hidden="true">
-    <i></i><i></i><i></i>
-  </span>
-  <span>shellthisbox — ~/writeups</span>
-  <span class="wu-console-label">FILTER CONSOLE</span>
-</div>
-
-    <div class="wu-body">
-      <label class="wu-search">
-        <span>visitor@shellthisbox:~/writeups $</span>
-        <input
-          type="search"
-          name="query"
-          aria-label="Search machines"
-          placeholder="Search machines…"
-        >
-      </label>
-
-      <div class="wu-filters">
-        <label>
-          Difficulty
-          <select name="difficulty">
-            <option value="">All</option>
-            {{ $values := slice }}
-            {{ range where site.RegularPages "Section" "writeups" }}
-              {{ with .Params.difficulty }}{{ $values = $values | append . }}{{ end }}
-            {{ end }}
-            {{ range sort (uniq $values) }}
-              <option value="{{ . }}">{{ . }}</option>
-            {{ end }}
-          </select>
-        </label>
-
-        <label>
-          OS
-          <select name="os">
-            <option value="">All</option>
-            {{ $values := slice }}
-            {{ range where site.RegularPages "Section" "writeups" }}
-              {{ with .Params.os }}{{ $values = $values | append . }}{{ end }}
-            {{ end }}
-            {{ range sort (uniq $values) }}
-              <option value="{{ . }}">{{ . }}</option>
-            {{ end }}
-          </select>
-        </label>
-
-        <label>
-          Approach
-          <select name="approach">
-            <option value="">All</option>
-            {{ $values := slice }}
-            {{ range where site.RegularPages "Section" "writeups" }}
-              {{ with .Params.approach }}{{ $values = $values | append . }}{{ end }}
-            {{ end }}
-            {{ range sort (uniq $values) }}
-              <option value="{{ . }}">{{ . }}</option>
-            {{ end }}
-          </select>
-        </label>
-
-        <label>
-          Vulnerability
-          <select name="vulnerability">
-            <option value="">All</option>
-            {{ $values := slice }}
-            {{ range where site.RegularPages "Section" "writeups" }}
-              {{ range .Params.vulnerability }}{{ $values = $values | append . }}{{ end }}
-            {{ end }}
-            {{ range sort (uniq $values) }}
-              <option value="{{ . }}">{{ . }}</option>
-            {{ end }}
-          </select>
-        </label>
-
-        <label>
-          Technology
-          <select name="technology">
-            <option value="">All</option>
-            {{ $values := slice }}
-            {{ range where site.RegularPages "Section" "writeups" }}
-              {{ range .Params.technology }}{{ $values = $values | append . }}{{ end }}
-            {{ end }}
-            {{ range sort (uniq $values) }}
-              <option value="{{ . }}">{{ . }}</option>
-            {{ end }}
-          </select>
-        </label>
-        <label>
-          Language
-          <select name="language"><option value="">All</option>
-            {{ $values := slice }}
-            {{ range where site.RegularPages "Section" "writeups" }}
-              {{ range .Params.language }}{{ $values = $values | append . }}{{ end }}
-            {{ end }}
-            {{ range sort (uniq $values) }}
-              <option value="{{ . }}">{{ . }}</option>
-            {{ end }}</select>
-        </label>
-        <label>
-          Technique
-          <select name="technique"><option value="">All</option>
-            {{ $values := slice }}
-            {{ range where site.RegularPages "Section" "writeups" }}
-              {{ range .Params.technique }}{{ $values = $values | append . }}{{ end }}
-            {{ end }}
-            {{ range sort (uniq $values) }}
-              <option value="{{ . }}">{{ . }}</option>
-            {{ end }}</select>
-        </label>
-      </div>
+<section class="wrap lib-page lib-writeups">
+{{ partial "library-head.html" (dict "section" "Machine finder" "title" .Title "description" .Description "count" (len .RegularPages)) }}
+<form class="lib-filter" id="writeups-controls" hidden>
+  <div class="lib-filter-top">
+    <div class="machine-query">
+      <span aria-hidden="true">/</span>
+      <input type="search" name="query" aria-label="Search machines" placeholder="Machine, service, CVE, or technique…">
     </div>
-
-    <div class="wu-bottom">
-    <div class="wu-console-status">
-  <span>FILTER CONSOLE:</span>
-  <span id="writeups-status" role="status" aria-live="polite"></span>
-</div>
-
-      <div class="wu-actions">
-        <label class="wu-sort">
-          <span>sort:</span>
-          <select name="sort">
-            <option value="published">Published ↓</option>
-            <option value="released">HTB Released ↓</option>
-            <option value="title">Name A–Z</option>
-          </select>
+    <select name="sort" aria-label="Sort by">
+      <option value="published">Newest first</option>
+      <option value="published-asc">Oldest first</option>
+      <option value="title">Name A–Z</option>
+      <option value="title-desc">Name Z–A</option>
+      <option value="difficulty">Difficulty</option>
+      <option value="released">Release date</option>
+    </select>
+    <button type="reset">Reset filters</button>
+  </div>
+  <div class="machine-quick" role="group" aria-label="Quick filters">
+    <button type="button" aria-pressed="true">All</button>
+  </div>
+  <span id="writeups-status" role="status"></span>
+  <details class="lib-advanced">
+    <summary><span aria-hidden="true"></span>More filters</summary>
+    <div class="lib-filter-grid">
+      {{ range slice "difficulty" "os" "approach" "technology" "vulnerability" "technique" }}
+        <label>{{ if eq . "os" }}Operating system{{ else }}{{ . | humanize }}{{ end }}
+          <select name="{{ . }}"><option value="">All</option></select>
         </label>
-
-        <button type="reset">reset filters</button>
-      </div>
+      {{ end }}
     </div>
-  </form>
-
-  <div class="wu-results">
-    {{ range $index, $page := .RegularPages.ByDate.Reverse }}
-      <article
-        class="entry writeup-entry"
-        data-title="{{ .Title }}"
-        data-difficulty="{{ .Params.difficulty | default "" }}"
-        data-os="{{ .Params.os | default "" }}"
-        data-approach="{{ .Params.approach | default "" }}"
-        data-vulnerability="{{ .Params.vulnerability | default (slice) | jsonify }}"
-        data-technology="{{ .Params.technology | default (slice) | jsonify }}"
-        data-language="{{ .Params.language | default (slice) | jsonify }}"
-        data-technique="{{ .Params.technique | default (slice) | jsonify }}"
-        data-published="{{ .Date.Unix }}"
-        data-released="{{ with .Params.htb_release_date }}{{ (time.AsTime .).Unix }}{{ end }}"
-      >
-
-        <div class="wu-entry-content wu-list-table">
-  <div class="wu-machine-info">
-  {{ $machine := .Params.machine_name | default .File.ContentBaseName }}
-
-  <p class="wu-list-title">Title: {{ .Title }}</p>
-
-
-  <dl class="wu-info-fields wu-info-overview">
-
-    {{ with .Params.difficulty }}
-      <div>
-        <dt>level</dt>
-        <dd><a class="writeup-badge badge-difficulty" href="{{ "writeups/" | relURL }}?difficulty={{ . | urlquery }}">{{ . }}</a></dd>
-      </div>
-    {{ end }}
-
-    {{ with .Params.os }}
-      <div>
-        <dt>system</dt>
-        <dd><a class="writeup-badge badge-os" href="{{ "writeups/" | relURL }}?os={{ . | urlquery }}">{{ . }}</a></dd>
-      </div>
-    {{ end }}
-
-    {{ with .Params.approach }}
-      <div>
-        <dt>approach</dt>
-        <dd><a class="writeup-badge badge-approach" href="{{ "writeups/" | relURL }}?approach={{ . | urlquery }}">{{ . }}</a></dd>
-      </div>
-    {{ end }}
-  
-    <div class="wu-date-released">
-      <dt>released</dt>
-      <dd>
-        {{ with .Params.htb_release_date }}
-          {{ $released := time.AsTime . }}
-          <time datetime="{{ $released.Format "2006-01-02" }}">
-            {{ $released.Format "02 Jan 2006" }}
-          </time>
-        {{ else }}
-          Not provided
-        {{ end }}
-      </dd>
-    </div>
-
-    <div class="wu-date-published">
-      <dt>published</dt>
-      <dd>
-        <time datetime="{{ .Date.Format "2006-01-02" }}">
-          {{ .Date.Format "02 Jan 2006" }}
-        </time>
-      </dd>
-    </div>
-    <div class="wu-read-time">
-      <dt>read time</dt>
-      <dd>{{ .ReadingTime }} min</dd>
-    </div>
-    {{ with .Description }}
-      <div class="wu-table-description">
-        <dt class="wu-visually-hidden">description</dt>
-        <dd>{{ . }}</dd>
-      </div>
-    {{ end }}
-  </dl>
-
-  <div class="writeup-badges">
-    {{ if .Params.show_all_header_tags }}
-      {{ range .Params.area_of_interest }}
-        <span class="writeup-badge badge-technology">{{ . }}</span>
-      {{ end }}
-      {{ range .Params.vulnerability }}
-        <a class="writeup-badge badge-vulnerability" href="{{ "writeups/" | relURL }}?vulnerability={{ . | urlquery }}">{{ . }}</a>
-      {{ end }}
-      {{ range .Params.language }}
-        <a class="writeup-badge badge-technology" href="{{ "writeups/" | relURL }}?language={{ . | urlquery }}">{{ . }}</a>
-      {{ end }}
-      {{ range .Params.technology }}
-        <a class="writeup-badge badge-technology" href="{{ "writeups/" | relURL }}?technology={{ . | urlquery }}">{{ . }}</a>
-      {{ end }}
-      {{ range .Params.technique }}
-        <a class="writeup-badge badge-technique" href="{{ "writeups/" | relURL }}?technique={{ . | urlquery }}">{{ . }}</a>
-      {{ end }}
-    {{ else }}
-    {{ range .Params.vulnerability }}
-      <a class="writeup-badge badge-vulnerability" href="{{ "writeups/" | relURL }}?vulnerability={{ . | urlquery }}">{{ . }}</a>
-    {{ end }}
-
-    {{ range .Params.technology }}
-      <a class="writeup-badge badge-technology" href="{{ "writeups/" | relURL }}?technology={{ . | urlquery }}">{{ . }}</a>
-    {{ end }}
+  </details>
+</form>
+<div class="machine-list">
+  <div class="machine-columns" aria-hidden="true">
+    {{ range slice "Box" "Platform" "Dates" "System" "Difficulty" "Vulnerability" "Techniques" }}
+      <span>{{ . }}</span>
     {{ end }}
   </div>
-  <div class="wu-list-open"><span>visitor@shellthisbox:~$</span><a href="{{ .RelPermalink }}">
-    cat ~/writeups/htb/{{ $machine | urlize }}.md</a>
-    
-  </div>
+{{ range .RegularPages.ByDate.Reverse }}
+  {{ partial "writeup-row.html" . }}
+{{ end }}
 </div>
-
-</div>
-</article>
-    {{ else }}
-      <p>Writeups are coming soon.</p>
-    {{ end }}
-  </div>
+<p id="writeups-empty" class="lib-empty" hidden>No writeups match your filters.</p>
 </section>
-
-<script src="{{ "js/writeups.js" | relURL }}?v={{ readFile "static/js/writeups.js" | sha256 }}" defer></script>
+<script defer src="{{ "js/writeups.js" | relURL }}?v={{ readFile "static/js/writeups.js" | sha256 }}"></script>
 {{ end }}

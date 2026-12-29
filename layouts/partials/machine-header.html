@@ -1,0 +1,31 @@
+<section class="machine-header" aria-label="Machine overview">
+  <h1>{{ .Title }}<span class="green">.</span></h1>
+  <p class="lib-description">{{ .Description }}</p>
+  <div class="machine-panel">
+    <div>
+      <h2>Machine</h2>
+      <dl>
+        <dt>Name</dt><dd>{{ .Params.machine_name | default .File.ContentBaseName }}</dd>
+        {{ with .Params.platform }}<dt>Platform</dt><dd>{{ . }}</dd>{{ end }}
+        {{ with .Params.os }}<dt>OS</dt><dd><a href="{{ "writeups/" | relURL }}?os={{ . | urlquery }}">{{ . }}</a></dd>{{ end }}
+        {{ with .Params.difficulty }}<dt>Difficulty</dt><dd data-level="{{ . | lower }}"><a href="{{ "writeups/" | relURL }}?difficulty={{ . | urlquery }}">{{ . }}</a></dd>{{ end }}
+        {{ with .Params.htb_release_date }}<dt>Released</dt><dd>{{ (time.AsTime .).Format "02 Jan 2006" }}</dd>{{ end }}
+      </dl>
+    </div>
+    <div>
+      <h2>Writeup</h2>
+      <dl>
+        {{ with .Params.approach }}<dt>Approach</dt><dd class="approach"><a href="{{ "writeups/" | relURL }}?approach={{ . | urlquery }}">{{ . }}</a></dd>{{ end }}
+        {{ with .Params.map_path }}
+          <dt>Attack Path</dt><dd><a href="{{ "technique-map/" | relURL }}?view=map&amp;machine={{ $.File.ContentBaseName | urlquery }}">View on Technique Map ↗</a></dd>
+        {{ end }}
+        <dt>Published</dt><dd>{{ .Date.Format "02 Jan 2006" }}</dd>
+        <dt>Read time</dt><dd>{{ .ReadingTime }} min</dd>
+      </dl>
+    </div>
+    <div class="machine-details">
+      <h2>Technical details</h2>
+      {{ partial "machine-details.html" . }}
+    </div>
+  </div>
+</section>

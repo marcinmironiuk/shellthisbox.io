@@ -1,0 +1,9 @@
+{{ $known := eq .File.ContentBaseName "known-target-ip" }}
+<div class="dm-tools">
+  <label for="dm-target">Target IP</label>
+  <input id="dm-target" type="text" inputmode="decimal" placeholder="{{ if $known }}10.129.12.112{{ else }}192.0.2.10{{ end }}" aria-describedby="dm-target-help dm-target-error">
+  <button type="button" data-reset>Reset module</button>
+  <span>Your target IP stays in this browser.</span>
+  <p id="dm-target-help" class="dm-target-help">{{ .Params.target_help }}</p>
+  <p id="dm-target-error" class="dm-error" role="status"></p>
+</div>

@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{ $machines := slice }}
+{{ range where site.RegularPages "Section" "writeups" }}
+  {{ if .Params.machine_name }}
+    {{ $slug := .File.ContentBaseName }}
+    {{ $journey := index hugo.Data.journeys $slug | default .Params.map_path | default slice }}
+    {{ if $journey }}
+    {{ $topics := slice }}
+    {{ range $journey }}
+      {{ if reflect.IsMap . }}
+        {{ $topics = $topics | append (dict "id" .id "title" (.topicTitle | default .title) "phase" .phase "parent" (.parent | default .branch | default "") "status" .status) }}
+      {{ else }}
+        {{ $topics = $topics | append (dict "id" .) }}
+      {{ end }}
+    {{ end }}
+    {{ $path := resources.FromString (printf "maps/%s.json" $slug) ($journey | jsonify) | fingerprint }}
+    {{ $machines = $machines | append (dict "name" .Params.machine_name "slug" $slug "url" .RelPermalink "src" $path.RelPermalink "topics" $topics) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $payload := dict "methodology" hugo.Data.technique_map "machines" $machines }}
+{{ $mapCSS := resources.Get "css/reading-map.css" | fingerprint }}
+<link rel="stylesheet" href="{{ $mapCSS.RelPermalink }}">
+<script id="technique-map-data" type="application/json">{{ $payload | jsonify | safeJS }}</script>
+<div class="wrap technique-map-page">
+ <section id="reading-map" aria-labelledby="rm-title">
+  <h1 id="rm-title" class="rm-title">{{ .Title }}<span class="green">.</span></h1>
+ </section>
+ <noscript><p>This interactive map needs JavaScript. You can still <a href="{{ "writeups/" | relURL }}">browse writeups</a>.</p></noscript>
+</div>
+{{/* Load map scripts in dependency order. */}}
+{{ range slice "map-tree" "reading-map" "map-page" }}
+  {{ $src := printf "js/%s.js" . }}
+  <script src="{{ $src | relURL }}?v={{ readFile (printf "static/%s" $src) | sha256 }}" defer></script>
+{{ end }}
+{{ end }}

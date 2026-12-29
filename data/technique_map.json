@@ -1,0 +1,182 @@
+{
+  "nodes": [
+    {
+      "id": "nmap-host-discovery",
+      "stage": "enumeration",
+      "title": "Host Discovery",
+      "overview": {
+        "description": "Host discovery is the process of identifying active hosts within a network or verifying whether a specific IP address is reachable. Depending on the network environment, this can involve protocols such as ICMP, ARP, TCP, or UDP.",
+        "limitations": "A lack of response does not necessarily mean that a host is offline. Firewalls, packet filtering, and network configuration can all affect the results.",
+        "questions": [
+          "Which hosts are reachable?",
+          "Which IP addresses responded?",
+          "What can response times and TTL values tell me?",
+          "What are the limitations of the results?"
+        ],
+        "methodology": "/methodology/host-discovery/"
+      }
+    },
+    {
+      "id": "known-target-ip",
+      "stage": "enumeration",
+      "title": "Known Target IP",
+      "overview": {
+        "description": "The target address is already provided. Record it and check whether it responds from your current network.",
+        "limitations": "A reply confirms reachability at that moment. Silence can also result from filtering or packet loss.",
+        "questions": ["What address was supplied?", "Did the target respond?", "What can I conclude from that response?"],
+        "methodology": "/methodology/known-target-ip/"
+      },
+      "description": "The target address is already provided. Record it and check whether it responds from your current network."
+    },
+    {
+      "id": "nmap-service-enumeration",
+      "stage": "enumeration",
+      "title": "Port and Service Enumeration",
+      "overview": {
+        "description": "Port and service enumeration provides information about TCP and UDP endpoints and the applications associated with them.",
+        "limitations": "Port states and reported service versions can remain uncertain. An open port alone does not establish a vulnerability.",
+        "questions": [
+          "Which TCP and UDP port states are reported?",
+          "Which services and software versions are identified?",
+          "Which observations need independent verification?"
+        ],
+        "methodology": "/methodology/port-and-service-enumeration/"
+      }
+    },
+    {
+      "id": "ssh-account-verify",
+      "stage": "foothold",
+      "title": "Verify the Account and Access on the Target Machine"
+    },
+    {
+      "id": "ssh-key-prepare",
+      "stage": "foothold",
+      "title": "Prepare an SSH Key Pair on the Attacker Machine"
+    },
+    {
+      "id": "ssh-directory-check",
+      "stage": "foothold",
+      "title": "Verify the SSH Directory on the Target Machine"
+    },
+    {
+      "id": "ssh-authorized-keys-check",
+      "stage": "foothold",
+      "title": "Check the authorized_keys File"
+    },
+    {
+      "id": "ssh-permissions-set",
+      "stage": "foothold",
+      "title": "Set Secure SSH File Permissions"
+    },
+    {
+      "id": "ssh-permissions-verify",
+      "stage": "foothold",
+      "title": "Verify SSH File Permissions"
+    },
+    {
+      "id": "ssh-server-config-check",
+      "stage": "foothold",
+      "title": "Verify SSH Server Configuration"
+    },
+    {
+      "id": "ssh-public-key-display",
+      "stage": "foothold",
+      "title": "Display the Public Key on the Attacker Machine"
+    },
+    {
+      "id": "ssh-key-authorize",
+      "stage": "foothold",
+      "title": "Add the Public Key to the Target Machine"
+    },
+    {
+      "id": "ssh-public-key-verify",
+      "stage": "foothold",
+      "title": "Verify the Public Key on the Target Machine"
+    },
+    {
+      "id": "ssh-key-verify",
+      "stage": "foothold",
+      "title": "Connect and Verify a Reusable SSH Foothold"
+    },
+    {
+      "id": "internal-network-discovery",
+      "stage": "internal-network",
+      "title": "Internal Network Discovery"
+    },
+    {
+      "id": "pivot-scope",
+      "stage": "pivoting",
+      "title": "Identify the Machines and Network Path"
+    },
+    {
+      "id": "pivot-method",
+      "stage": "pivoting",
+      "title": "Choose a Pivoting Method"
+    },
+    {
+      "id": "pivot-tunnel-prepare",
+      "stage": "pivoting",
+      "title": "Prepare for a Routed Tunnel"
+    },
+    {
+      "id": "pivot-agent-transfer",
+      "stage": "pivoting",
+      "title": "Transfer the Agent to the Pivot Host"
+    },
+    {
+      "id": "pivot-agent-connect",
+      "stage": "pivoting",
+      "title": "Start the Proxy and Connect the Agent"
+    }
+  ],
+  "stages": [
+    {
+      "id": "discovery",
+      "status": "v1",
+      "subtitle": "From a network range to a known address",
+      "title": "Host Discovery"
+    },
+    {
+      "id": "enumeration",
+      "status": "v1",
+      "subtitle": "Discover hosts, ports and services",
+      "title": "Enumeration"
+    },
+    {
+      "id": "analysis",
+      "status": "foundation",
+      "subtitle": "Validate a hypothesis",
+      "title": "Vulnerability analysis"
+    },
+    {
+      "id": "foothold",
+      "status": "foundation",
+      "subtitle": "Record initial access",
+      "title": "Foothold"
+    },
+    {
+      "id": "privesc",
+      "status": "planned",
+      "subtitle": "Understand local boundaries",
+      "title": "Privilege Escalation"
+    },
+    {
+      "id": "internal-network",
+      "status": "foundation",
+      "subtitle": "Identify interfaces and routes",
+      "title": "Internal Network"
+    },
+    {
+      "id": "pivoting",
+      "status": "study",
+      "subtitle": "Learn the traffic path first",
+      "title": "Pivoting"
+    },
+    {
+      "id": "post-exploitation",
+      "status": "planned",
+      "subtitle": "Session review",
+      "title": "Post-Exploitation"
+    }
+  ]
+}

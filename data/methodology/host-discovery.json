@@ -1,0 +1,28 @@
+{
+  "title": "Host Discovery",
+  "description": "Review a saved lab session and separate what the replies show from what remains uncertain.",
+  "groups": [
+    {
+      "title": "Session record",
+      "items": [
+        {"id":"session","title":"Identify the lab session","hint":"Match the machine name and assigned address to the session in your notes."},
+        {"id":"source","title":"Keep the original output","hint":"Attach the transcript or link to it so the numbers can be checked later."}
+      ]
+    },
+    {
+      "title": "Observations",
+      "items": [
+        {"id":"replies","title":"Record the request and reply counts","hint":"Include both counts alongside the reported packet loss."},
+        {"id":"timing","title":"Summarize the response times","hint":"Use the recorded round-trip range and include the unit."},
+        {"id":"ttl","title":"Note the observed TTL","hint":"Keep the value separate from any assumptions about the operating system."}
+      ]
+    },
+    {
+      "title": "Conclusion",
+      "items": [
+        {"id":"reachability","title":"Write a conclusion for this session","hint":"State whether the replies confirmed reachability during the recorded test."},
+        {"id":"uncertainty","title":"List what the sample leaves open","hint":"Distinguish a missing reply from a confirmed outage. Leave unsupported explanations open."}
+      ]
+    }
+  ]
+}

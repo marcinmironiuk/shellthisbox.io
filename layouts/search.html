@@ -1,34 +1,6 @@
 {{ define "main" }}
-<section class="wrap terminal-search">
-  <h1 class="notes-sr">Search</h1>
-  <p class="search-intro">// FIND A STORY // Search writeups, notes, and stories by topic, tool, or keyword.</p>
-  <form id="terminal-search-form" class="terminal-search-console" role="search">
-    <label for="search-query">visitor@shellthisbox:~$ grep -Ri</label>
-    <input id="search-query" type="search" placeholder="Try Nmap, Samba, or Lame…" autocomplete="off">
-    <button type="submit">Search</button>
-  </form>
-  <p id="search-status" role="status" aria-live="polite">Start typing to search across Blog, Notes, and Writeups.</p>
-  <div class="search-idle" aria-label="A Space Invaders alien waiting for a search">
-    <pre aria-hidden="true">      ##              ##
-      ##              ##
-        ##          ##
-        ##          ##
-      ##################
-      ##################
-    ####  ########  ####
-    ####  ########  ####
-  ########################
-  ########################
-  ##  ################  ##
-  ##  ##            ##  ##
-      ####        ####
-      ####        ####</pre>
-    <p>// searching for signs of intelligence</p>
-    <span>Try a keyword. Earth has a few good notes.</span>
-  </div>
-
-  <div id="search-results" data-index="{{ "index.json" | relURL }}"></div>
-  <noscript>Search requires JavaScript. Browse <a href="{{ "notes/" | relURL }}">Notes</a>, <a href="{{ "writeups/" | relURL }}">Writeups</a>, or the <a href="{{ "blog/" | relURL }}">Blog</a>.</noscript>
-</section>
-<script src="{{ "js/site-search.js" | relURL }}" defer></script>
+<section class="wrap lib-page lib-search terminal-search">{{ partial "library-head.html" (dict "section" "search the notebook" "title" "Search" "description" "Search writeups and stories by topic, tool, or keyword.") }}
+<form id="terminal-search-form" class="lib-search-form" role="search"><label for="search-query">Find something worth keeping</label><div><span class="lib-search-symbol" aria-hidden="true">/</span><input id="search-query" type="search" placeholder="Try Nmap, Samba, or Lame…" autocomplete="off"><button type="submit">Search ↗</button></div></form><p id="search-status" class="lib-search-status" role="status" aria-live="polite">Start typing to search across Blog and Writeups.</p>
+<div class="search-idle lib-search-idle"><p class="lib-kicker">GOOD PLACES TO START</p><div class="lib-suggestions"><button type="button" data-query="Nmap">Nmap ↗</button><button type="button" data-query="SSH">SSH ↗</button><button type="button" data-query="Pivoting">Pivoting ↗</button><button type="button" data-query="Lame">Lame ↗</button></div><div class="lib-search-browse"><a href="{{ "writeups/" | relURL }}"><span class="lib-kicker">01 / MACHINES</span><h2>Writeups ↗</h2><p>Machines, enumeration, and the reasoning behind each step.</p></a><a href="{{ "blog/" | relURL }}"><span class="lib-kicker">02 / FIELD NOTES</span><h2>Blog ↗</h2><p>Stories, progress, and the occasional change of plan.</p></a></div></div>
+<div id="search-results" data-index="{{ "index.json" | relURL }}"></div><noscript>Search requires JavaScript. Browse <a href="{{ "writeups/" | relURL }}">Writeups</a>, or the <a href="{{ "blog/" | relURL }}">Blog</a>.</noscript></section><script src="{{ "js/site-search.js" | relURL }}?v={{ readFile "static/js/site-search.js" | sha256 }}" defer></script><script src="{{ "js/library.js" | relURL }}?v={{ readFile "static/js/library.js" | sha256 }}" defer></script>
 {{ end }}

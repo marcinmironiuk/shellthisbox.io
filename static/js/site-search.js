@@ -27,7 +27,7 @@
       status.textContent = matches.length ? `${matches.length} result${matches.length === 1 ? '' : 's'} found` : 'No results found. Try another topic, tool, or keyword.';
       for (const { item } of matches) {
         const article = document.createElement('article'); article.className = 'terminal-search-result';
-        const heading = document.createElement('h2'); heading.textContent = `Title: ${item.title}`;
+        const heading = document.createElement('h2'); const titleLink = document.createElement('a'); titleLink.href = item.permalink; titleLink.textContent = item.title; heading.append(titleLink);
         const description = document.createElement('p'); description.textContent = item.description || '';
         const meta = document.createElement('div'); meta.className = 'terminal-search-meta';
         const badge = document.createElement('span'); badge.className = `search-section search-section-${item.section}`; badge.textContent = item.section;
@@ -36,8 +36,8 @@
         meta.append(badge,date,time);
         const command = document.createElement('div'); command.className = 'terminal-search-open';
         const prompt = document.createElement('span'); prompt.textContent = 'visitor@shellthisbox:~$';
-        const link = document.createElement('a'); link.href = item.permalink; link.textContent = `cat ~${item.permalink.replace(/\/$/, '')}.md`;
-        command.append(prompt,link); article.append(heading,description,meta,command); results.append(article);
+        const link = document.createElement('a'); link.href = item.permalink; link.textContent = 'Read ' + (item.section === 'writeups' ? 'writeup' : item.section === 'notes' ? 'note' : 'story') + ' ↗';
+        command.append(prompt,link); article.append(meta,heading,description,command); results.append(article);
       }
     } catch {
       if (request === requestNumber) status.textContent = 'Search is temporarily unavailable. Please try again or browse Notes and Writeups.';

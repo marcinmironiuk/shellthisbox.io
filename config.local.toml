@@ -1,0 +1,4 @@
+baseURL = 'http://localhost:1315/'
+googleAnalytics = ''
+[params]
+local_preview = true

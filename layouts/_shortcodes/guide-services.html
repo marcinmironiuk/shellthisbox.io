@@ -1,0 +1,4 @@
+<label for="dm-service-ports">Open ports (comma-separated)</label>
+<input id="dm-service-ports" type="text" inputmode="numeric" placeholder="22,80,443" aria-describedby="dm-ports-error">
+<p id="dm-ports-error" class="dm-error" role="status"></p>
+<div class="dm-command"><code data-port-command>nmap -p {ports} -sC -sV -n -Pn {target} -oN tcp_services.nmap</code><button type="button" data-copy-command disabled>Copy</button></div>

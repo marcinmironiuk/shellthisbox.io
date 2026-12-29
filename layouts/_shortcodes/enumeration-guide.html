@@ -1,0 +1,5 @@
+{{ range hugo.Data.service_guide }}
+<h2 id="{{ .id }}">{{ .title }}</h2><p>{{ .summary }}</p>
+{{ range .commands }}<h3>{{ .label }}</h3><pre>{{ partial "terminal-output.html" (dict "text" .code "command" true) }}</pre>{{ end }}
+<p>{{ .interpretation }}</p>
+{{ end }}

@@ -1,0 +1,13 @@
+{{ $page := . }}
+  <dl>
+    {{ range slice "technology" "vulnerable_service" "vulnerability" "technique" "cve" "language" }}
+      {{ $field := . }}
+      {{ with index $page.Params $field }}
+        {{ $values := . }}
+        {{ if not (reflect.IsSlice $values) }}{{ $values = slice $values }}{{ end }}
+        {{ $param := cond (in (slice "technology" "vulnerability" "technique") $field) $field "q" }}
+        <div><dt>{{ if eq $field "cve" }}CVE{{ else }}{{ humanize $field }}{{ end }}</dt>
+        <dd>{{ range $values }}<a href="{{ "writeups/" | relURL }}?{{ $param }}={{ . | urlquery }}">{{ . }}</a>{{ end }}</dd></div>
+      {{ end }}
+    {{ end }}
+  </dl>

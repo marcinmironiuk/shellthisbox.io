@@ -1,0 +1,150 @@
+.method-updated {
+  display: block;
+  margin-top: auto;
+  padding-top: 12px;
+  padding-left: 10px;
+  border-left: 2px solid #aa7952;
+  color: #d9aa80;
+  font: 13px/1.5 'DM Mono', monospace;
+}
+.method-updated time { color: #f0c99f }
+.method-phase {
+  margin: 0 0 22px;
+  background: rgb(114 181 246 / .072);
+  border: 1px dashed rgb(114 181 246 / .5);
+  border-radius: 16px;
+  --inset: clamp(12px, 2vw, 20px);
+}
+.method-phase > summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px var(--inset);
+  color: #72b5f6;
+  font: 600 17px/1.35 'Space Grotesk', system-ui, sans-serif;
+  list-style: none;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.method-phase > summary::-webkit-details-marker { display: none }
+.method-phase > summary::after { content: '+'; margin-left: auto; font: 18px/1 'DM Mono', monospace }
+.method-phase[open] > summary::after { content: '−' }
+.method-phase > summary:hover { color: #a4d5ff }
+.method-phase > summary:focus-visible { outline: 2px solid #72b5f6; outline-offset: 3px }
+.method-phase#host-discovery {
+  background-color: rgb(110 231 183 / .072);
+  border-color: rgb(110 231 183 / .5);
+}
+.method-phase#host-discovery > summary { color: #6ee7b7 }
+.method-phase#host-discovery > summary:hover { color: #a7f3d0 }
+.method-phase#host-discovery > summary:focus-visible { outline-color: #6ee7b7 }
+.method-phase .lib-doorways { padding: 0 var(--inset) var(--inset) }
+.method-phase:not([open]) .lib-doorways { display: none }
+@media (min-width: 801px) and (max-width: 1100px) {
+  .method-phase .lib-doorways { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+.method-phase .lib-door { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere }
+.method-phase .lib-door h3 { gap: 8px; margin-top: 0 }
+.checklist.cl-guide {
+  padding: clamp(16px, 2vw, 24px);
+  color: var(--stb-muted);
+  font: 16px/1.8 'Space Grotesk', system-ui, sans-serif;
+  background: #192225;
+  border: 0;
+  margin-top: 20px;
+}
+.cl-guide p { margin: 16px 0 }
+.cl-guide p:last-of-type { margin-bottom: 0 }
+.cl-guide p code { color: #c9efab; background: #253126; padding: 3px 6px; border-radius: 4px; overflow-wrap: anywhere }
+.cl-guide a { color: var(--stb-green); text-decoration: none }
+.cl-guide a:hover { text-decoration: underline }
+.cl-guide label { display: block; font-size: 14px }
+.cl-guide input, .guide-line { background: #101612; border: 1px solid #48594b; border-radius: 6px; padding: 12px; color: var(--stb-ink) }
+.cl-guide input { width: 49.4%; box-sizing: border-box; margin-top: 6px; font: 15px/1.8 'Space Grotesk', system-ui, sans-serif }
+.cl-guide :is(input,button,a):focus-visible { outline: 2px solid var(--stb-green); outline-offset: 3px }
+@media (max-width: 700px) { .cl-guide input { width: 100% } }
+#range-error { color: #ff9696 }
+.guide-line { display: flex; align-items: center; gap: 12px; justify-content: space-between; margin: 18px 0; padding: 11px 12px 11px 20px; border-radius: 3px }
+.guide-line code { font: var(--mono); overflow-wrap: anywhere; background: transparent; color: inherit }
+.guide-line button { font: 12px/1.5 'DM Mono', monospace; color: #bdcdb4; border: 1px solid #39453c; border-radius: 8px; background: #1c251f; padding: 5px 12px; cursor: pointer }
+.guide-line button:enabled:hover { border-color: var(--stb-green) }
+.guide-line button:disabled { opacity: .4; cursor: default }
+.cl-guide aside { background: #1d291e; border-left: 4px solid #94ba71; padding: 16px 22px; margin: 20px 0; color: #c4cfbf }
+.cl-guide strong { font: 500 14px/1.5 'DM Mono', monospace; color: #c9efab }
+.cl-guide aside p { margin: 10px 0 0 }
+.guide-feedback:empty { margin: 0 }
+.checklist {
+  margin-bottom: 24px;
+  background: var(--stb-surface);
+  border: 1px solid var(--stb-line);
+  border-radius: 10px;
+  --pad: clamp(18px, 3vw, 36px);
+  --mono: 13px/1.5 'DM Mono', Consolas, monospace;
+}
+.checklist summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px var(--pad);
+  cursor: pointer;
+  list-style: none;
+}
+.checklist summary::-webkit-details-marker { display:none }
+.checklist summary::after { content: '+'; color: var(--stb-green); font-size: 24px }
+.checklist[open] summary::after { content: '−' }
+.checklist summary:focus-visible { outline: 2px solid var(--stb-blue) }
+.checklist h2 { margin: 0 auto 0 0; font-size: clamp(24px, 3vw, 32px); font-weight: 500 }
+.cl-progress { font: var(--mono); color: var(--stb-green) }
+.cl-progress progress {
+  display: block;
+  margin-top: 6px;
+  width: 180px;
+  height: 6px;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--stb-line);
+  accent-color: var(--stb-green);
+}
+.cl-progress progress::-webkit-progress-bar { background: var(--stb-line) }
+.cl-progress progress::-webkit-progress-value { background: var(--stb-green) }
+.cl-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 32%);
+  gap: var(--pad);
+  border-top: 1px solid var(--stb-line);
+  padding: var(--pad);
+}
+.cl-body:not(:has(.cl-example)) { display: block }
+.cl-intro { margin: 0; color: var(--stb-muted); max-width: 62ch }
+.checklist fieldset { border: 0; padding: 0; margin: 26px 0 0; min-width: 0 }
+.checklist legend { font-size: 20px; font-weight: 600; padding: 0 0 6px }
+.checklist legend span { margin-right: 10px; font: var(--mono); color: var(--stb-green) }
+.checklist fieldset label {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 15px 0;
+  border-top: 1px solid #334347;
+  cursor: pointer;
+  font-size: 17px;
+}
+.checklist fieldset input { flex: none; width: 19px; height: 19px; margin: 4px 0 0; accent-color: var(--stb-green); cursor: pointer }
+.checklist small { display: block; font-size: 14px; color: var(--stb-muted); margin-top: 3px }
+.checklist fieldset input:checked + span, .checklist fieldset label:hover span { color: var(--stb-green) }
+.cl-example { padding: 22px; background: var(--stb-bg); border-radius: 8px; font-size: 15px }
+.cl-example dl { margin: 14px 0 }
+.cl-example dl div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--stb-line) }
+.cl-example dt { color: var(--stb-muted) }
+.cl-example dd { margin: 0; font: var(--mono); color: var(--stb-blue) }
+.cl-example a { color: var(--stb-green); font: var(--mono) }
+.cl-tools { margin-top: 20px; font-size: 14px; color: var(--stb-muted) }
+.cl-tools button { display: block; margin-top: 12px; padding: 8px 14px; background: transparent; border: 1px solid var(--stb-line); border-radius: 5px; font: var(--mono); color: var(--stb-ink); cursor: pointer }
+.cl-tools button:disabled { opacity: .55; cursor: default }
+.cl-tools button:enabled:hover { border-color: var(--stb-green) }
+@media (max-width: 800px) {
+  .cl-body { grid-template-columns: minmax(0,1fr) }
+  .checklist summary { flex-wrap: wrap; gap: 10px }
+  .cl-progress { order: 1; width: 100% }
+  .cl-progress progress { width: 100% }
+}

@@ -1,0 +1,189 @@
+/* Scoped to the machine index; keep the existing filter console. */
+.wu-table-hint { color:#a7b3a7; font:400 11px/20px "DM Mono",monospace; margin:0 0 12px; }
+.wu-table-scroll { overflow-x:auto; max-width:100%; border:1px dashed #42543c; }
+.wu-machines { width:100%; min-width:1120px; border-collapse:collapse; text-align:left; font:400 12px/20px "DM Mono",monospace; }
+.wu-machines :is(th,td) { padding:16px 10px; vertical-align:top; border-bottom:1px dashed #42543c; }
+.wu-machines thead th { background:#151c17; color:#a7b3a7; font-weight:400; white-space:nowrap; }
+.wu-machines th button { font:inherit; color:inherit; border:0; background:none; padding:0; min-height:32px; cursor:pointer; text-align:left; }
+.wu-machines th[aria-sort] button { color:#b8f77c; }
+section.writeups-list .wu-machines .writeup-entry { display:table-row; }
+section.writeups-list .wu-machines .writeup-entry[hidden] { display:none; }
+section.writeups-list .wu-machines .writeup-entry::after { content:none; }
+.wu-machines tbody th { font-weight:400; min-width:120px; }
+.wu-machines small { display:block; font-size:10px; color:#a7b3a7; margin-top:5px; }
+.wu-machine-link { color:#b8f77c; font-size:15px; text-decoration:none; }
+.wu-machine-link:hover { text-decoration:underline; text-underline-offset:4px; }
+.wu-machines td:nth-child(6) { width:25%; min-width:220px; }
+.wu-machines td:last-child { white-space:nowrap; }
+.wu-machines .writeup-badge { display:inline-block; margin:0 4px 6px 0; padding:2px 7px; font-size:11px; overflow-wrap:anywhere; }
+.wu-cve { display:block; color:#e5ca86; white-space:nowrap; }
+.wu-machines tbody tr:hover { background:#151c17; }
+.wu-machines :is(a,button):focus-visible,.wu-table-scroll:focus-visible { outline:2px solid #b8f77c; outline-offset:3px; }
+#writeups-empty { font:400 13px/20px "DM Mono",monospace; padding:20px 0; }
+.wu-visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+/* Compact terminal results, matching the supplied reference. */
+.wu-table-scroll { border:0; }
+.wu-machines { font-size:13px; line-height:22px; }
+.wu-machines :is(th,td) { padding:8px 10px; vertical-align:middle; }
+.wu-machines thead th { background:transparent; text-transform:uppercase; color:#c4ccc2; padding-top:10px; padding-bottom:10px; }
+.wu-machines tbody { border:1px dashed #53624c; }
+.wu-machines tbody :is(th,td) { border-bottom-color:#53624c; }
+.wu-machines tbody th { min-width:100px; }
+.wu-machine-link { color:#e9eee8; font-size:16px; font-weight:600; }
+.wu-machine-link:hover { color:#b8f77c; }
+.wu-machines .writeup-badge { margin:3px 5px 3px 0; padding:1px 8px; font-size:12px; line-height:20px; }
+.wu-machines td:nth-child(4) .writeup-badge,
+.wu-machines td:nth-child(6) .writeup-badge { border:1px solid #788176; border-radius:3px; background:#1b221e; color:#d9ded7; }
+.wu-machines .wu-cve { display:inline-block; border:1px solid #9bc452; border-radius:3px; padding:1px 8px; margin:3px 0; color:#b8f77c; font-size:12px; line-height:20px; }
+.wu-machines td:nth-child(6) { width:28%; }
+.wu-machines .wu-sort-indicator { opacity:0; }
+.wu-machines th[aria-sort] .wu-sort-indicator,
+.wu-machines th button:is(:hover,:focus-visible) .wu-sort-indicator { opacity:1; }
+.wu-machines th[aria-sort] button { color:#e9eee8; }
+
+.wu-card-label,.wu-mobile-help { display:none; }
+@media (max-width:1100px) {
+  section.writeups-list .wu-results.wu-table-scroll { overflow:visible; border:0; }
+  .wu-desktop-help { display:none; }
+  .wu-mobile-help { display:inline; }
+  .wu-machines { display:block; min-width:0; width:100%; }
+  .wu-machines thead { display:none; }
+  .wu-machines tbody { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; border:0; }
+  section.writeups-list .wu-machines .writeup-entry { display:block; min-width:0; padding:0; border:1px dashed #53624c; background:#111713; }
+  .wu-machines tbody th { display:block; min-width:0; padding:14px 16px; border-bottom:1px dashed #53624c; }
+  .wu-machine-link { display:flex; align-items:center; min-height:28px; font-size:18px; }
+  .wu-machines tbody td { display:grid; grid-template-columns:112px minmax(0,1fr); align-items:baseline; gap:10px; width:auto; min-width:0; padding:8px 16px; border:0; white-space:normal; }
+  .wu-machines tbody td:first-of-type { padding-top:14px; }
+  .wu-machines tbody td:last-child { padding-bottom:14px; }
+  .wu-card-label { display:block; color:#a7b3a7; font-size:11px; line-height:20px; }
+  .wu-cell-value { min-width:0; overflow-wrap:anywhere; }
+  .wu-machines .writeup-badge,.wu-machines .wu-cve { max-width:100%; box-sizing:border-box; white-space:normal; }
+  .wu-machines .badge-technique { padding-top:5px; padding-bottom:5px; }
+}
+@media (max-width:700px) {
+  .wu-machines tbody { grid-template-columns:minmax(0,1fr); gap:14px; }
+}
+@media (max-width:360px) {
+  .wu-machines tbody td { grid-template-columns:94px minmax(0,1fr); gap:8px; padding-left:12px; padding-right:12px; }
+}
+
+@media (max-width:1100px) { .wu-machines tbody td:nth-child(6) { width:auto; min-width:0; } }
+/* Desktop rules match the filter console: no outer side borders. */
+@media (min-width:1101px) {
+  section.writeups-list .wu-results.wu-table-scroll { border:0; border-top:1px dashed #42543c; }
+  .wu-machines tbody { border:0; }
+  .wu-machines :is(th,td),
+  .wu-machines tbody :is(th,td) { border:0; border-bottom:1px dashed #42543c; }
+}
+@media (min-width:1101px) {
+  section.writeups-list .wu-results.wu-table-scroll,
+  .wu-machines :is(th,td),
+  .wu-machines tbody :is(th,td) { border-color:#596d51; }
+}
+/* Fixed 3px dashes: native dashed table borders vary with cell width. */
+@media (min-width:1101px) {
+  section.writeups-list .wu-results.wu-table-scroll { border-top:0; background-image:repeating-linear-gradient(to right,#596d51 0 3px,transparent 3px 6px); background-size:100% 1px; background-repeat:no-repeat; background-position:left top; padding-top:1px; }
+  .wu-machines :is(th,td),
+  .wu-machines tbody :is(th,td) { border-bottom:0; background-image:repeating-linear-gradient(to right,#596d51 0 3px,transparent 3px 6px); background-size:100% 1px; background-repeat:no-repeat; background-position:left bottom; }
+}
+@media (min-width:1101px) {
+  .wu-machines thead th { background-image:repeating-linear-gradient(to right,#596d51 0 3px,transparent 3px 6px); background-size:100% 1px; background-repeat:no-repeat; background-position:left bottom; }
+}
+/* Draw each separator once across the full row, never per cell. */
+@media (min-width:1101px) {
+  .wu-machines { border-collapse:separate; border-spacing:0; }
+  .wu-machines thead th,
+  .wu-machines :is(th,td),
+  .wu-machines tbody :is(th,td) { background-image:none; border:0; }
+  .wu-machines thead tr,
+  .wu-machines tbody tr,
+  .wu-machines tbody tr:hover { background-image:repeating-linear-gradient(to right,#596d51 0 3px,transparent 3px 6px); background-size:100% 1px; background-repeat:no-repeat; background-position:left bottom; }
+}
+@media (min-width:1101px) {
+  .wu-machines td:nth-child(3) { min-width:62px; }
+  .wu-machines .badge-os { white-space:nowrap; overflow-wrap:normal; }
+  .wu-machines td:nth-child(6) { width:24%; }
+}
+/* Space between the console rule and the table header rule. */
+@media (min-width:1101px) {
+  section.writeups-list .writeups-controls { margin-bottom:28px; }
+  .wu-machines thead th { padding-top:12px; padding-bottom:12px; }
+}
+/* Match the table header band to the 40px filter status band. */
+@media (min-width:1101px) {
+  .wu-machines thead tr { height:40px; }
+  .wu-machines thead th { height:40px; box-sizing:border-box; padding-top:4px; padding-bottom:4px; }
+}
+@media (min-width:1101px) {
+  .wu-machines thead tr,.wu-machines thead th { height:41px; }
+}
+.wu-machines thead th button { text-transform:uppercase; }
+/* Keep single-line results at the same height as the header. */
+@media (min-width:1101px) {
+  .wu-machines tbody tr { height:41px; }
+  .wu-machines tbody :is(th,td) { height:41px; box-sizing:border-box; padding-top:4px; padding-bottom:4px; }
+  .wu-machines tbody .writeup-badge,
+  .wu-machines tbody .wu-cve { margin-top:2px; margin-bottom:2px; }
+}
+/* Subtle green surfaces distinguish controls and column headings. */
+
+.wu-machines thead tr { background-color:#1a241d; }
+
+
+
+/* Muted burgundy column heading surface. */
+.wu-machines thead tr { background-color:#291e20; }
+/* Align console content with the inset table cells. */
+@media (min-width:1101px) {
+  section.writeups-list .wu-body { padding-left:10px; padding-right:10px; }
+  section.writeups-list .wu-bottom { padding-left:10px; padding-right:10px; }
+}
+/* Give the mobile sort value and dropdown chevron separate space. */
+@media (max-width:600px) {
+  section.writeups-list .wu-sort { grid-column:1 / -1; grid-row:2; flex-wrap:nowrap; padding:4px 0; gap:8px; }
+  section.writeups-list .wu-sort select { flex:1; width:100%; max-width:none; min-width:0; min-height:44px; padding:9px 36px 9px 6px; background-position:right 10px center; text-overflow:ellipsis; }
+  section.writeups-list .wu-actions button { grid-row:1; }
+}
+/* Close the mobile status/reset row before the full-width sort row. */
+@media (max-width:600px) {
+  section.writeups-list .wu-console-status { padding:10px 10px 10px 0; }
+  section.writeups-list .wu-sort { border-top:1px dashed #42543c; padding-top:4px; padding-bottom:4px; }
+  section.writeups-list .wu-actions button { grid-row:1; border-left:1px dashed #42543c; }
+}
+
+@media (min-width:1101px) { section.writeups-list .wu-filters { grid-template-columns:minmax(0,.8fr) minmax(0,.7fr) minmax(0,.85fr) minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1.7fr); } }
+@media (min-width:1101px) { section.writeups-list .wu-filters { grid-template-columns:minmax(0,.8fr) minmax(0,.7fr) minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1.7fr) minmax(0,.85fr); } }
+
+/* Variant C: terminal machine links on the desktop table only. */
+.wu-machine-prompt,.wu-machine-arrow { display:none; }
+@media (min-width:1101px) {
+  .wu-machine-link { display:inline-flex; align-items:center; gap:8px; color:#e9eee8; font-family:"DM Mono",monospace; font-weight:400; white-space:nowrap; }
+  .wu-machine-link .wu-machine-prompt { display:inline; color:#b8f77c; }
+  .wu-machine-link .wu-machine-arrow { display:block; flex:none; color:#a7b3a7; opacity:.65; }
+  .wu-machine-link:is(:hover,:focus-visible) { color:#b8f77c; text-decoration:none; }
+  .wu-machine-link:is(:hover,:focus-visible) .wu-machine-arrow { color:currentColor; opacity:1; }
+}
+/* Dashed labels, shared by table results and mobile cards. */
+section.writeups-list .wu-machines :is(.writeup-badge,.wu-cve) {
+  position:relative;
+  display:inline-block;
+  box-sizing:border-box;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  padding:2px 10px;
+  line-height:20px;
+}
+section.writeups-list .wu-machines :is(.writeup-badge,.wu-cve) { border:1px dashed currentColor; }
+section.writeups-list .wu-machines .badge-difficulty { color:#d7f6ba; }
+section.writeups-list .wu-machines .badge-os { color:#c5e5f7; }
+section.writeups-list .wu-machines .badge-technology { color:#d9ded7; }
+section.writeups-list .wu-machines .badge-approach { color:#e5d5f7; }
+section.writeups-list .wu-machines .wu-cve { color:#e5ca86; }
+section.writeups-list .wu-machines .badge-technique { color:#f0a39c; }
+section.writeups-list .wu-machines a.badge-technique:is(:hover,:focus-visible) { color:#ffc5bf; text-decoration:underline; text-underline-offset:3px; filter:none; }
+
+@media(max-width:1100px) {
+  section.writeups-list .wu-machines .badge-technique { padding-top:5px; padding-bottom:5px; }
+}

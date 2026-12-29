@@ -1,0 +1,22 @@
+<aside class="toc article-toc" aria-label="Table of contents">
+  {{ .TableOfContents }}
+</aside>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const links = [...document.querySelectorAll('.toc a[href^="#"]')];
+    const sections = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+    function highlightSection() {
+      const target = sections.indexOf(document.querySelector(':target'));
+      const visible = sections.findLastIndex(section => section && section.getBoundingClientRect().top <= 90);
+      const active = target >= 0 && sections[target] && sections[target].getBoundingClientRect().top >= -2 &&
+        sections[target].getBoundingClientRect().top < innerHeight ? target : Math.max(0, visible);
+      links.forEach((link, index) => {
+        if (index === active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    highlightSection();
+    window.addEventListener('hashchange', highlightSection);
+    window.addEventListener('scroll', highlightSection, { passive: true });
+  });
+</script>

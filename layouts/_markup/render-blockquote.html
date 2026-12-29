@@ -1,0 +1,8 @@
+{{ if and (eq .Page.Section "notes") (eq .Type "alert") (eq .AlertType "note") }}
+<aside class="output-explanation">
+{{ if ne (printf "%s" .AlertTitle) "-" }}<div class="output-explanation-title">{{ with .AlertTitle }}{{ . }}{{ else }}Understanding the output{{ end }}</div>{{ end }}
+<div class="output-explanation-body">{{ .Text }}</div>
+</aside>
+{{ else }}
+<blockquote>{{ .Text }}</blockquote>
+{{ end }}

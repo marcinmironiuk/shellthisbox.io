@@ -1,0 +1,12 @@
+<section class="home-recent" aria-labelledby="home-machines">
+  <div class="home-heading">
+    <h2 id="home-machines">Latest writeups<span class="green">.</span></h2>
+    <a class="lib-text-link" href="{{ "writeups/" | relURL }}">All writeups ↗</a>
+  </div>
+  <div class="machine-list">
+    {{ range first 3 (where site.RegularPages "Section" "writeups").ByDate.Reverse }}
+      {{ partial "writeup-row.html" . }}
+    {{ end }}
+  </div>
+</section>
+<div class="lib-home-end"><p>Learning too? <a href="{{ site.Params.x_url }}" rel="me noopener">Say hello on X ↗</a> or <a href="{{ "about/" | relURL }}">read a little about me</a>.</p></div>

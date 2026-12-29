@@ -1,0 +1,146 @@
+[
+  {
+    "id": "service-map",
+    "title": "Choose a service branch",
+    "summary": "Work from the evidence. Each discovered service creates another line of inquiry.",
+    "commands": [
+      {
+        "label": "Confirm service identity",
+        "code": "nmap -sV -p {ports} -oA service-confirm {target}"
+      }
+    ],
+    "interpretation": "A conventional port suggests a protocol, but does not prove it. Record the actual banner, port, transport, and any hostname. You can revisit this hub for every service."
+  },
+  {
+    "id": "http",
+    "title": "Read the web surface",
+    "summary": "Inspect the response, redirects, page source, application names, and certificate clues.",
+    "commands": [
+      {
+        "label": "Response headers",
+        "code": "curl -I --max-time 15 http://{target}:{http_port}/"
+      },
+      {
+        "label": "Inspect the response body",
+        "code": "curl -i --max-time 15 http://{target}:{http_port}/"
+      },
+      {
+        "label": "HTTPS headers",
+        "code": "curl -I --max-time 15 https://{target}:{https_port}/"
+      }
+    ],
+    "interpretation": "Record title, server headers, cookies and redirects. HEAD may differ from GET. A certificate error is a TLS observation; inspect the certificate before choosing a workaround. Never assume an application is vulnerable from its name alone."
+  },
+  {
+    "id": "vhosts",
+    "title": "Follow the hostname",
+    "summary": "A name-based virtual host may serve a different application from the raw IP.",
+    "commands": [
+      {
+        "label": "Compare a known virtual host",
+        "code": "curl -i --resolve {hostname}:{http_port}:{target} http://{hostname}:{http_port}/"
+      }
+    ],
+    "interpretation": "Use a hostname observed in a redirect, certificate, or page. Compare status, title and content. A wildcard or default response is not proof of a new virtual host."
+  },
+  {
+    "id": "smb",
+    "title": "Ask SMB what it exposes",
+    "summary": "Identify SMB and test whether unauthenticated share listing is allowed.",
+    "commands": [
+      {
+        "label": "Service fingerprint",
+        "code": "nmap -sV -p 139,445 {target}"
+      },
+      {
+        "label": "Unauthenticated share listing",
+        "code": "smbclient -L {target} -N"
+      }
+    ],
+    "interpretation": "A listed share does not guarantee read access. Access denied is useful evidence of an authentication boundary. Record the exact server version if disclosed; a Samba banner alone does not establish a CVE."
+  },
+  {
+    "id": "smb-shares",
+    "title": "Inspect one share",
+    "summary": "Check a known share for readable files and useful context.",
+    "commands": [
+      {
+        "label": "List a selected share",
+        "code": "smbclient //{target}/{share} -N -c ls"
+      }
+    ],
+    "interpretation": "Replace the share name with a value actually listed. Inspect scope-approved files manually; separate file evidence from assumptions about users or credentials."
+  },
+  {
+    "id": "ftp",
+    "title": "Check the FTP boundary",
+    "summary": "Identify the server and test an anonymous directory listing if permitted.",
+    "commands": [
+      {
+        "label": "FTP fingerprint",
+        "code": "nmap -sV -p 21 {target}"
+      },
+      {
+        "label": "Anonymous listing",
+        "code": "curl --max-time 15 --user anonymous:anonymous@ --list-only ftp://{target}/"
+      }
+    ],
+    "interpretation": "A banner is not an exploit verdict. Anonymous login, directory listing, file reading and writing are distinct permissions; do not infer one from another."
+  },
+  {
+    "id": "ssh",
+    "title": "Understand SSH access",
+    "summary": "Fingerprint the service and record the authentication boundary.",
+    "commands": [
+      {
+        "label": "SSH service identity",
+        "code": "nmap -sV -p 22 {target}"
+      }
+    ],
+    "interpretation": "Record version and host key context. An SSH version does not prove an exploitable condition. Keep passwords out of this session; record only credential provenance and whether authorized login succeeded."
+  },
+  {
+    "id": "dns",
+    "title": "Resolve the naming clues",
+    "summary": "Query a known in-scope domain against the target DNS service.",
+    "commands": [
+      {
+        "label": "SOA record",
+        "code": "dig @{target} {domain} SOA"
+      },
+      {
+        "label": "Name servers",
+        "code": "dig @{target} {domain} NS"
+      },
+      {
+        "label": "Reverse lookup",
+        "code": "dig @{target} -x {target}"
+      }
+    ],
+    "interpretation": "Use a domain observed in the environment. DNS names can suggest another web host, but remain candidates until resolved and verified within scope. Refused queries are an access boundary."
+  },
+  {
+    "id": "ldap",
+    "title": "Read the directory entry point",
+    "summary": "Test whether the root DSE discloses directory naming contexts.",
+    "commands": [
+      {
+        "label": "Root DSE query",
+        "code": "ldapsearch -x -LLL -H ldap://{target} -s base -b \"\" \"(objectClass=*)\" namingContexts defaultNamingContext"
+      }
+    ],
+    "interpretation": "A root DSE response does not mean anonymous subtree searches are allowed. Record naming contexts and the authentication boundary. Domain information suggests a future AD branch, not confirmed domain compromise."
+  },
+  {
+    "id": "snmp",
+    "title": "Query a bounded SNMP subtree",
+    "summary": "Use only an in-scope community string already provided or discovered.",
+    "commands": [
+      {
+        "label": "System subtree",
+        "code": "snmpwalk -v2c -c {community} -t 2 -r 1 {target} 1.3.6.1.2.1.1"
+      }
+    ],
+    "interpretation": "A successful query exposes management information. A timeout may mean an incorrect community, filtering or no service. Do not store secret community values in the session or exported evidence."
+  }
+]

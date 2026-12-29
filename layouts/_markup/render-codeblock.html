@@ -1,0 +1,20 @@
+{{- $output := in (slice "console" "text" "plaintext" "") .Type -}}
+{{- $terminal := in (slice "shell" "shell-session" "shell-copy") .Type -}}
+{{- $shell := or $terminal (in (slice "sh" "bash" "zsh") .Type) -}}
+{{- $copy := and (not $output) (ne .Type "shell-session") (ne (printf "%v" .Attributes.copy) "false") -}}
+{{- $compact := and (eq .Page.Section "notes") (or $output $shell) -}}
+{{- $transcript := or $output $terminal (and $shell (findRE `(?m)^(PING .* bytes of data\.|Starting Nmap [0-9])` .Inner 1)) -}}
+{{- if $compact }}
+<div class="note-command{{ if $copy }} note-command-copy{{ end }}{{ if $output }} note-output{{ end }}" data-copy="{{ $copy }}">
+<pre>{{ partial "terminal-output.html" (dict "text" .Inner "command" $shell) }}</pre>
+{{ if $copy }}<button class="note-command-button" type="button" data-note-copy aria-label="Copy command">Copy</button>{{ end }}
+</div>
+{{- else }}
+<div class="code-fence{{ if eq .Type "shell-session" }} shell-session{{ end }}" data-copy="{{ $copy }}">
+{{ if $transcript }}
+<div class="highlight"><pre tabindex="0">{{ partial "terminal-output.html" (dict "text" .Inner "command" $shell) }}</pre></div>
+{{ else }}
+{{ highlight .Inner .Type .Options }}
+{{ end }}
+</div>
+{{- end }}

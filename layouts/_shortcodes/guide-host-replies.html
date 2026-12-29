@@ -1,0 +1,5 @@
+<fieldset><legend>A host did not respond. What can you conclude?</legend>
+{{ range $j, $answer := slice "The host is definitely offline." "The host does not exist." "There is insufficient evidence to determine its availability." }}
+  <label><input type="radio" name="silence" value="{{ $j }}"> {{ $answer }}</label>
+{{ end }}</fieldset>
+<aside id="hd-answer" role="status" hidden></aside>

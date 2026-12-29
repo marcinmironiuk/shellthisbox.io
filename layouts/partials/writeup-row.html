@@ -1,0 +1,32 @@
+{{ $machine := .Params.machine_name | default .File.ContentBaseName }}
+{{ $services := .Params.vulnerable_service | default slice }}
+{{ $cves := .Params.cve | default slice }}
+{{ if not (reflect.IsSlice $services) }}{{ $services = slice $services }}{{ end }}
+{{ if not (reflect.IsSlice $cves) }}{{ $cves = slice $cves }}{{ end }}
+<article class="writeup-entry machine-row" data-title="{{ $machine }}" data-description="{{ .Title }} {{ .Description }}" data-platform="{{ .Params.platform }}" data-difficulty="{{ .Params.difficulty | default "" }}" data-os="{{ .Params.os | default "" }}" data-approach="{{ .Params.approach | default "" }}" data-vulnerability="{{ .Params.vulnerability | default slice | jsonify }}" data-technology="{{ .Params.technology | default slice | jsonify }}" data-language="{{ .Params.language | default slice | jsonify }}" data-technique="{{ .Params.technique | default slice | jsonify }}" data-service="{{ $services | jsonify }}" data-cve="{{ $cves | jsonify }}" data-published="{{ .Date.Unix }}" data-date="{{ .Date.Format "2006-01-02 02 Jan 2006" }}" data-year="{{ with .Params.htb_release_date }}{{ (time.AsTime .).Format "2006" }}{{ end }}" data-released="{{ with .Params.htb_release_date }}{{ (time.AsTime .).Unix }}{{ end }}">
+  <div class="machine-name">
+    <h2><a href="{{ .RelPermalink }}">{{ $machine }} <span aria-hidden="true">↗</span></a></h2>
+  </div>
+  <div data-label="Platform">{{ with .Params.platform }}<span class="machine-platform machine-tag">{{ . }}</span>{{ else }}—{{ end }}</div>
+  <div class="machine-dates">
+    <div><span>Writeup published</span> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time></div>
+    {{ with .Params.htb_release_date }}
+      {{ $released := time.AsTime . }}
+      <div><span>Machine released</span> <time datetime="{{ $released.Format "2006-01-02" }}">{{ $released.Format "02 Jan 2006" }}</time></div>
+    {{ end }}
+  </div>
+  <div data-label="System">{{ with .Params.os }}<span class="machine-tag">{{ . }}</span>{{ else }}—{{ end }}</div>
+  <div data-label="Difficulty">{{ with .Params.difficulty }}<strong class="machine-level" data-level="{{ lower . }}">{{ . }}</strong>{{ else }}—{{ end }}</div>
+  <div data-label="Vulnerability">
+    {{ with $services }}<strong class="machine-services">{{ delimit . " · " }}</strong>{{ end }}
+    {{ with $cves }}<div>{{ delimit . " · " }}</div>{{ end }}
+    {{ if and (not $services) (not $cves) }}—{{ end }}
+  </div>
+  <div data-label="Techniques">
+    <div class="machine-tags">
+      {{ range slice .Params.technique .Params.vulnerability }}
+        {{ range . }}<span class="machine-tag">{{ . }}</span>{{ end }}
+      {{ end }}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,25 @@
+{{- /* Escape the transcript before adding the fixed presentation markup. */ -}}
+{{- $text := htmlEscape .text -}}
+{{- if not (findRE `(?m)^ *\| *\r?\n *v *\r?$` .text 1) -}}
+{{- /* A transcript can contain both a command and arbitrary output. */ -}}
+{{- $text = replaceRE `(?m)^([ \t]*)([a-zA-Z_][\w.-]*)([ \t]*=)` `$1<span class="term-variable">$2</span>$3` $text -}}
+{{- if .command -}}
+  {{- $text = replaceRE `^([ \t]*)((?:sudo +)?[a-zA-Z_][\w.-]*)(\s|$)` `$1<span class="term-command">$2</span>$3` $text -}}
+{{- end -}}
+{{- $text = replaceRE `(?m)^([^\n]*?(?:\$ |^# |^&gt; ))((?:sudo +)?[a-zA-Z_][\w.-]*)` `$1<span class="term-command">$2</span>` $text -}}
+{{- $text = replaceRE `(?m)^([ \t]*)(cd|export|echo|printf|source|set|unset)([ \t]+)` `$1<span class="term-command">$2</span>$3` $text -}}
+{{- $text = replaceRE `\b(?:[0-9]{1,3}\.){3}[0-9]{1,3}\b` `<span class="term-ip">$0</span>` $text -}}
+{{- $text = replaceRE `(?m)^(PING|Starting Nmap|Nmap scan report|PORT +STATE +SERVICE +VERSION|Host script results:|Nmap done:)` `<span class="term-heading">$0</span>` $text -}}
+{{- $text = replaceRE `(\s)(--?[a-zA-Z][a-zA-Z0-9-]*|\$[A-Za-z_]\w*)\b` `$1<span class="term-option">$2</span>` $text -}}
+{{- $text = replaceRE `(?i)\b(Protocol negotiation failed|error|failed|failure|fatal|permission denied|access denied|connection refused)\b` `<span class="term-error">$0</span>` $text -}}
+{{- $text = replaceRE `(?i)\b(warning|warn|deprecated|timed out)\b` `<span class="term-warning">$0</span>` $text -}}
+{{- $text = replaceRE `(?i)\b(success|successful|successfully|completed)\b` `<span class="term-ok">$0</span>` $text -}}
+{{- $text = replaceRE `(?m)^\[(\+|\*)\]` `<span class="term-heading">$0</span>` $text -}}
+{{- $text = replaceRE `\b(https?://[^\s<>]+|[0-9]+(?:\.[0-9]+)?(?:ms|s|MB|GB))\b` `<span class="term-value">$0</span>` $text -}}
+{{- $text = replaceRE `(?m)^([0-9]+/(?:tcp|udp))([ \t]+)(open)([ \t]+)(\S+)([ \t]*)(.*)$` `<span class="term-port">$1</span>$2<span class="term-ok">$3</span>$4<span class="term-service">$5</span>$6<span class="term-version">$7</span>` $text -}}
+{{- $text = replaceRE `\b(Host is up|Anonymous FTP login allowed|0% packet loss)\b` `<span class="term-ok">$0</span>` $text -}}
+{{- $text = replaceRE `\b(Host seems down)\b` `<span class="term-error">$0</span>` $text -}}
+{{- $text = replaceRE `\b([1-9][0-9]*(?:\.[0-9]+)?% packet loss|disabled)\b` `<span class="term-warning">$0</span>` $text -}}
+{{- $text = replaceRE `\b(ttl=[0-9]+|time=[0-9.]+ ms|[0-9]+ received)\b` `<span class="term-value">$0</span>` $text -}}
+{{- end -}}
+<code class="terminal-output">{{ $text | safeHTML }}</code>{{- /* Keep the trailing template newline outside the copied text. */ -}}

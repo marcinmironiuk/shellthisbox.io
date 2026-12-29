@@ -1,0 +1,198 @@
+[
+  {
+    "id": "nmap-host-discovery",
+    "title": "Known Target IP",
+    "caption": "Address supplied · Reachability confirmed",
+    "preview": {
+      "intro": "Before scanning ports, I checked whether Lame responded from my Kali session.",
+      "lines": [
+        "ping -c 3 -W 2 10.129.4.186",
+        "64 bytes from 10.129.4.186: icmp_seq=1",
+        "3 packets transmitted, 3 received"
+      ],
+      "findings": [
+        "All three ICMP probes returned with 0% packet loss, confirming Lame was reachable over the VPN during this test.",
+        "TTL 63 was consistent with Linux, but the starting TTL and hop count were not confirmed. Ping did not establish which services were open."
+      ]
+    },
+    "anchor": "11-host-discovery",
+    "phase": "discovery",
+    "status": "main"
+  },
+  {
+    "id": "nmap-service-enumeration",
+    "title": "Port and Service Enumeration",
+    "caption": "Five open TCP ports · Four services",
+    "parent": "nmap-host-discovery",
+    "preview": {
+      "intro": "After confirming reachability, I scanned all TCP ports, checked the services on the open ports, and scanned the 20 most common UDP ports.",
+      "lines": [
+        "PORT     STATE SERVICE",
+        "21/tcp   open  ftp",
+        "22/tcp   open  ssh",
+        "139/tcp  open  netbios-ssn",
+        "445/tcp  open  microsoft-ds",
+        "3632/tcp open  distccd"
+      ],
+      "findings": [
+        "Five TCP ports were open across four services. Samba accounted for ports 139 and 445.",
+        "None of the 20 tested UDP ports was confirmed open."
+      ]
+    },
+    "anchor": "12-port-and-service-enumeration",
+    "phase": "enumeration",
+    "status": "main"
+  },
+  {
+    "id": "remote-access",
+    "title": "Remote Access",
+    "caption": "22/tcp · SSH (OpenSSH 4.7p1)",
+    "serviceSummary": {
+      "entries": [{"port": "22/tcp", "name": "SSH", "detail": "OpenSSH 4.7p1"}]
+    },
+    "phase": "enumeration",
+    "status": "category",
+    "parent": "nmap-service-enumeration"
+  },
+  {
+    "id": "file-transfer-shares",
+    "title": "File Transfer & Shares",
+    "caption": "21/tcp · FTP · 139, 445/tcp · SMB · 2 services · 1 lead",
+    "serviceSummary": {
+      "entries": [
+        {"port": "21/tcp", "name": "FTP"},
+        {"port": "139, 445/tcp", "name": "SMB"}
+      ],
+      "note": "2 services · 1 lead"
+    },
+    "phase": "enumeration",
+    "status": "category",
+    "parent": "nmap-service-enumeration"
+  },
+  {
+    "id": "other-unknown",
+    "title": "Other / Unknown",
+    "caption": "3632/tcp · distccd v1 · 1 port",
+    "serviceSummary": {
+      "entries": [{"port": "3632/tcp", "name": "distccd", "detail": "v1"}],
+      "note": "1 port"
+    },
+    "phase": "enumeration",
+    "status": "category",
+    "parent": "nmap-service-enumeration"
+  },
+  {
+    "id": "ftp",
+    "title": "FTP",
+    "caption": "Anonymous login · Empty directory",
+    "preview": {
+      "intro": "The service scan reported vsftpd 2.3.4 and allowed anonymous FTP access.",
+      "lines": [
+        "230 Login successful.",
+        "226 Directory send OK."
+      ],
+      "findings": [
+        "Anonymous login worked, but the root directory listing returned no files. The reported version was left unverified as a vulnerability lead."
+      ]
+    },
+    "anchor": "13-ftp",
+    "phase": "enumeration",
+    "status": "open",
+    "branch": "file-transfer-shares"
+  },
+  {
+    "id": "ssh",
+    "title": "SSH",
+    "caption": "Question left open",
+    "preview": {
+      "intro": "The service scan identified OpenSSH 4.7p1 on port 22.",
+      "lines": [
+        "22/tcp   open  ssh   OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)"
+      ],
+      "findings": [
+        "I never verified whether the issues I read about applied to Lame. The version alone left that question open."
+      ]
+    },
+    "anchor": "ssh---inconclusive-lead",
+    "phase": "enumeration",
+    "status": "open",
+    "branch": "remote-access"
+  },
+  {
+    "id": "smb",
+    "title": "SMB",
+    "caption": "Permissions differed by share",
+    "preview": {
+      "intro": "The service scan reported Samba 3.0.20-Debian on port 445. The writeup compared anonymous access to the tmp and opt shares.",
+      "lines": [
+        "139/tcp  open  netbios-ssn",
+        "445/tcp  open  netbios-ssn",
+        "tree connect failed: NT_STATUS_ACCESS_DENIED"
+      ],
+      "findings": [
+        "I could create and remove a test directory in tmp. On opt, the server accepted the session but denied access to the share. Each share had its own permissions."
+      ]
+    },
+    "anchor": "15-smb",
+    "phase": "enumeration",
+    "status": "main",
+    "branch": "file-transfer-shares"
+  },
+  {
+    "id": "distccd",
+    "title": "distccd",
+    "caption": "Listed in the report",
+    "preview": {
+      "intro": "The full TCP scan found distccd on port 3632.",
+      "lines": [
+        "3632/tcp open  distccd     distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))"
+      ],
+      "findings": [
+        "I recorded distccd but didn’t investigate it further. The report tells me it was present, nothing more."
+      ]
+    },
+    "anchor": "enumeration-summary--next-priorities",
+    "phase": "enumeration",
+    "status": "unseen",
+    "branch": "other-unknown"
+  },
+  {
+    "id": "outcome",
+    "title": "Root Access",
+    "caption": "No separate privilege escalation was needed.",
+    "preview": {
+      "intro": "I checked both the account name and the user ID of the session.",
+      "lines": [
+        "root",
+        "uid=0(root) gid=0(root)"
+      ],
+      "findings": [
+        "The account name and user ID both confirmed that the session already had root privileges."
+      ]
+    },
+    "anchor": "foothold",
+    "phase": "foothold",
+    "status": "main",
+    "topicTitle": "Verified Objective"
+  },
+  {
+    "id": "reflection",
+    "title": "Flags & Lessons Learned",
+    "caption": "Two flags documented · Five takeaways",
+    "preview": {
+      "intro": "I located the user and root flag files and documented their paths in the writeup.",
+      "lines": [
+        "/home/makis/user.txt",
+        "/root/root.txt"
+      ],
+      "findings": [
+        "The writeup shows both file paths and omits the flag values.",
+        "The takeaways cover reading errors, treating version matches as leads, understanding the mechanism, checking shell usability, and learning from rabbit holes."
+      ]
+    },
+    "anchor": "lessons-learned",
+    "phase": "post-exploitation",
+    "status": "main",
+    "topicTitle": "Lessons Learned"
+  }
+]

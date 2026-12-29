@@ -1,0 +1,61 @@
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "css/methodology-catalog.css" | relURL }}?v={{ readFile "static/css/methodology-catalog.css" | sha256 }}">
+<section class="wrap method-catalog">
+  <header class="method-intro">
+    <div>
+      <h1>{{ .Title }}<span class="green">.</span></h1>
+      <p>Step-by-step guides organized by assessment phase.</p>
+    </div>
+    <div class="method-search" hidden>
+      <kbd aria-hidden="true">/</kbd>
+      <input type="search" aria-label="Search methodology" placeholder="Search modules, tools, ports…">
+      <kbd aria-hidden="true">Esc</kbd>
+    </div>
+  </header>
+  {{ $pages := slice }}
+  {{ $phases := slice }}
+  {{ range (where .Site.RegularPages "Section" "methodology").ByWeight }}
+    {{ if not .Params.methodology_hidden }}
+      {{ $pages = $pages | append . }}
+      {{ $phases = $phases | append (.Params.phase | default "Other") }}
+    {{ end }}
+  {{ end }}
+  {{ $phases = uniq $phases }}
+  <nav class="method-phases" aria-label="Methodology phases">
+    {{ range $i, $phase := $phases }}
+      <a href="#{{ $phase | anchorize }}" data-phase="{{ $phase | anchorize }}">
+        <span>{{ printf "%02d" (add $i 1) }}</span>{{ $phase }}
+      </a>
+    {{ end }}
+  </nav>
+  <div class="method-groups">
+    {{ range $i, $phase := $phases }}
+    <section class="method-group" id="{{ $phase | anchorize }}" aria-labelledby="{{ $phase | anchorize }}-heading" data-phase="{{ $phase | anchorize }}">
+      <header>
+        <h2 id="{{ $phase | anchorize }}-heading" tabindex="-1"><span>{{ printf "%02d" (add $i 1) }}</span>{{ $phase }}</h2>
+        <small><span data-phase-count></span></small>
+      </header>
+      {{ range $pages }}
+        {{ if ne (.Params.phase | default "Other") $phase }}{{ continue }}{{ end }}
+        {{ $steps := .Resources.ByType "page" }}
+        {{ $terms := slice (.Params.search_terms | default "") $phase }}
+        {{ range $steps }}{{ $terms = $terms | append .Title }}{{ end }}
+        <a class="method-row" href="{{ .RelPermalink }}" data-search="{{ delimit $terms " " }}">
+          <h3>{{ .Title }}</h3>
+          <div class="method-description">
+            {{ with .Description }}<p>{{ . }}</p>{{ end }}
+            {{ if not .Lastmod.IsZero }}<small>Last updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2 January 2006" }}</time></small>{{ end }}
+          </div>
+          <span class="method-row-meta">
+            {{ with len $steps }}<small>{{ . }} {{ if eq . 1 }}step{{ else }}steps{{ end }}</small>{{ end }}
+            <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+      {{ end }}
+    </section>
+    {{ end }}
+    <p class="method-empty" role="status" hidden>No modules match your search.</p>
+  </div>
+</section>
+<script defer src="{{ "js/methodology-catalog.js" | relURL }}?v={{ readFile "static/js/methodology-catalog.js" | sha256 }}"></script>
+{{ end }}

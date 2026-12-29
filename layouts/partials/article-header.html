@@ -1,0 +1,15 @@
+<section class="machine-header" aria-label="Article information">
+  <h1>{{ .Title }}{{ if not (findRE "[.!?]$" .Title) }}<span class="green">.</span>{{ end }}</h1>
+  {{ with .Description }}<p class="lib-description">{{ . }}</p>{{ end }}
+  <div class="machine-panel blog-publication">
+    <div>
+      <h2>{{ if eq .Section "blog" }}Blog{{ else }}ShellThisBox{{ end }}</h2>
+      <dl>
+        {{ if eq .Section "blog" }}
+          <dt>Published</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time></dd>
+        {{ end }}
+        <dt>Read time</dt><dd>{{ .ReadingTime }} min</dd>
+      </dl>
+    </div>
+  </div>
+</section>

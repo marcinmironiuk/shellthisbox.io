@@ -1,0 +1,19 @@
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "css/methodology.css" | relURL }}?v={{ readFile "static/css/methodology.css" | sha256 }}">
+<section class="wrap lib-page">
+  {{ $key := .File.ContentBaseName }}
+  {{ if not (in (slice "known-target-ip" "port-and-service-enumeration") $key) }}
+  <div class="lib-heading"><a class="lib-kicker" href="{{ .Parent.RelPermalink }}">← Methodology</a></div>
+  {{ end }}
+  {{ if and .Params.guide (ne $key "host-discovery") }}
+    {{ partial "guides/steps.html" . }}
+  {{ else if .Params.service_topic }}
+    {{ partial "guides/service-topic.html" . }}
+  {{ else if .Params.guide }}
+    {{ partial (printf "guides/%s.html" $key) . }}
+  {{ else }}
+    {{ partial "checklist.html" (dict "key" $key "module" (index hugo.Data.methodology $key)) }}
+  {{ end }}
+</section>
+{{ if not .Params.guide }}<script defer src="{{ "js/methodology.js" | relURL }}?v={{ readFile "static/js/methodology.js" | sha256 }}"></script>{{ end }}
+{{ end }}

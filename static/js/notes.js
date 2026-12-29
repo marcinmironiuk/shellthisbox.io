@@ -14,7 +14,7 @@
     search: el.textContent.toLocaleLowerCase()
   }));
   for (const filter of filters) {
-    const values = filter.name === "note_type" ? ["guide", "methodology", "technique", "cheat sheet", "checklist"] : filter.name === "note_area" ? ["Pre-engagement", "Reconnaissance", "Enumeration", "Threat modeling", "Vulnerability analysis", "Exploitation", "Privilege escalation", "Lateral movement", "Post-exploitation", "Cleanup", "Reporting"] : filter.name === "note_platform" ? ["Linux", "Windows"] : [...new Set(entries.flatMap(e => e[filter.name]).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+    const values = filter.name === "note_type" ? ["guide", "methodology", "technique", "cheat sheet"] : filter.name === "note_area" ? ["Pre-engagement", "Reconnaissance", "Enumeration", "Threat modeling", "Vulnerability analysis", "Exploitation", "Privilege escalation", "Lateral movement", "Post-exploitation", "Cleanup", "Reporting"] : filter.name === "note_platform" ? ["Linux", "Windows"] : [...new Set(entries.flatMap(e => e[filter.name]).filter(Boolean))].sort((a,b) => a.localeCompare(b));
     for (const value of values) { const option = document.createElement('option'); option.value = value; option.textContent = filter.name === "note_type" ? value.charAt(0).toUpperCase() + value.slice(1) : value; filter.append(option); }
   }
   function render() {
@@ -30,7 +30,7 @@
       const match = (!query || entry.search.includes(query)) && filters.every(f => !f.value || (Array.isArray(entry[f.name]) ? entry[f.name].includes(f.value) : (entry[f.name] === f.value || (f.name === "note_platform" && entry.note_platform === "Cross-platform"))));
       entry.el.hidden = !match; if (match) visible++; results.append(entry.el);
     }
-    root.querySelector('#notes-count').textContent = `FILTER CONSOLE: ${visible} of ${entries.length} notes`;
+    root.querySelector('#notes-count').textContent = `${visible} of ${entries.length} notes`;
     root.querySelector('.notes-empty').hidden = visible !== 0;
   }
   form.addEventListener('submit', e => e.preventDefault());
