@@ -39,7 +39,7 @@ Service detection performed. Please report any incorrect results at https://nmap
 Nmap done: 1 IP address (1 host up) scanned in 122.34 seconds
 ```
 
-Disassembly line by line:
+Reading the output line by line:
 
 ```shell-session
 sudo nmap -sU --top-ports 20 -sV -n -Pn 10.129.4.186 -oN udp_top20.nmap

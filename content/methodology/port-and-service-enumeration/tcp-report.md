@@ -22,7 +22,7 @@ PORT     STATE SERVICE
 Nmap done: 1 IP address (1 host up) scanned in 113.48 seconds
 ```
 
-Disassembly line by line:
+Reading the output line by line:
 
 ```shell-session
 Starting Nmap 7.95 ( https://nmap.org ) at 2026-12-26 06:14 EST

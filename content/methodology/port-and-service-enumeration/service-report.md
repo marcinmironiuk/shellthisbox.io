@@ -57,7 +57,7 @@ Service detection performed. Please report any incorrect results at https://nmap
 Nmap done: 1 IP address (1 host up) scanned in 52.49 seconds
 ```
 
-Disassembly line by line:
+Reading the output line by line:
 
 ```shell-session
 nmap -p 21,22,139,445,3632 -sC -sV -n -Pn 10.129.4.186 -oN tcp_services.nmap
