@@ -1,4 +1,5 @@
 public/
+.DS_Store
 .hugo-cache/
 resources/_gen/
 .hugo_build.lock
